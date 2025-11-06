@@ -1,57 +1,50 @@
 <script lang="ts">
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-	import commands from '../../../commands/toolbar-commands.js';
 	import type { Editor } from '@tiptap/core';
-	import AlignLeft from '@lucide/svelte/icons/align-left';
+	import * as Select from '$lib/components/ui/select';
+	import commands from '$lib/components/edra/commands/toolbar-commands';
+	import { cn } from '$lib/utils';
 	import EdraToolTip from '../EdraToolTip.svelte';
-	import ChevronDown from '@lucide/svelte/icons/chevron-down';
-	import { buttonVariants } from '$lib/components/ui/button/index.js';
-	import { cn } from '$lib/utils.js';
+	import AlignLeft from '@lucide/svelte/icons/align-left';
+	import { buttonVariants } from '$lib/components/ui/button';
 
 	interface Props {
 		editor: Editor;
 	}
+
 	const { editor }: Props = $props();
 
 	const alignments = commands['alignment'];
 
 	const isActive = $derived.by(() => {
-		return alignments.find((alignment) => alignment.isActive?.(editor)) !== undefined;
+		return alignments.find((h) => h.isActive?.(editor)) !== undefined;
 	});
 
-	const AlignMentIcon = $derived.by(() => {
-		const a = alignments.find((alignment) => alignment.isActive?.(editor));
-		if (a) return a.icon;
-		else return AlignLeft;
+	const AlignmentIcon = $derived.by(() => {
+		const h = alignments.find((h) => h.isActive?.(editor));
+		return h ? h.icon : AlignLeft;
 	});
 </script>
 
-<DropdownMenu.Root>
-	<DropdownMenu.Trigger>
-		<EdraToolTip tooltip="Alignment">
-			<div
-				class={buttonVariants({
-					variant: 'ghost',
-					size: 'icon',
-					class: cn('gap-0')
-				})}
-				class:bg-muted={isActive}
-			>
-				<AlignMentIcon />
-				<ChevronDown class="text-muted-foreground !size-2" />
-			</div>
-		</EdraToolTip>
-	</DropdownMenu.Trigger>
-	<DropdownMenu.Content portalProps={{ disabled: true, to: undefined }}>
+<Select.Root type="single">
+	<EdraToolTip tooltip="Alignment">
+		<Select.Trigger
+			class={buttonVariants({
+				variant: 'ghost',
+				size: 'icon',
+				class: cn('gap-0 p-0', 'border-0 ring-0 [&_svg]:size-2', isActive && 'bg-muted')
+			})}
+		>
+			<AlignmentIcon class="stroke-primary size-4!" />
+		</Select.Trigger>
+	</EdraToolTip>
+	<Select.Content class="w-fit">
 		{#each alignments as alignment (alignment)}
 			{@const Icon = alignment.icon}
-			<DropdownMenu.Item onclick={() => alignment.onClick?.(editor)}>
+			<Select.Item value={alignment.name} onclick={() => alignment.onClick?.(editor)}>
 				<Icon />
-				<span>{alignment.tooltip}</span>
-				<DropdownMenu.Shortcut>
-					{alignment.shortCut}
-				</DropdownMenu.Shortcut>
-			</DropdownMenu.Item>
+				{alignment.tooltip}
+				<small class="text-muted-foreground ml-auto text-xs">{alignment.shortCut}</small>
+			</Select.Item>
 		{/each}
-	</DropdownMenu.Content>
-</DropdownMenu.Root>
+	</Select.Content>
+</Select.Root>
