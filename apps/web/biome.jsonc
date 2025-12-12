@@ -2,16 +2,7 @@
   "$schema": "https://biomejs.dev/schemas/latest/schema.json",
   "extends": ["../../biome.jsonc"],
   "files": {
-    "includes": [
-      "**",
-      "!build/*",
-      "!dist/*",
-      "!.svelte-kit/*",
-      "!src/components/ui",
-      "!src/hooks",
-      "!src/utils.ts",
-      "!components.json"
-    ]
+    "includes": ["**", "!build/*", "!dist/*", "!.svelte-kit/*"]
   },
   "overrides": [
     {
