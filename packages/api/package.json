@@ -13,6 +13,7 @@
   "dependencies": {
     "@nota/auth": "workspace:*",
     "@nota/db": "workspace:*",
+    "@nota/cache": "workspace:*",
     "@nota/env": "workspace:*",
     "@orpc/client": "catalog:",
     "@orpc/openapi": "catalog:",
