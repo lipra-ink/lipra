@@ -1,39 +1,92 @@
 <script lang="ts">
+import type { SelectableModel } from "@nota/ai";
 import type { LocalNoteMeta } from "@nota/db-local/types";
+import { toast } from "@nota/ui";
 import { createEditor, Edra } from "@nota/ui/edra/shadcn/index.js";
 import { IconPicker, IconsRenderer } from "@nota/ui/icons/index.js";
 import { Button } from "@nota/ui/shadcn/button/index.js";
 import { Skeleton } from "@nota/ui/shadcn/skeleton/index.js";
+import { onMount } from "svelte";
 import { Topbar } from "#lib/components/custom/index.ts";
+import { callAI, getUserModels } from "#lib/data/local/ai/ai.js";
 import { onFileUpload } from "#lib/data/local/storage.js";
 import { getNotesContext } from "#lib/data/notes.svelte.ts";
-import { afterNavigate } from "$app/navigation";
+import { afterNavigate, beforeNavigate } from "$app/navigation";
 
 const noteCtx = getNotesContext();
 
 let note = $state<LocalNoteMeta | null>(null);
+let availableModels = $state<SelectableModel[]>([]);
+
+let isContentReady = $state(false);
+let isNotFound = $state(false);
+let isDirty = false;
+let isSaving = false;
+let pendingContent: any = null;
+let pendingText: string = "";
+
+onMount(() => {
+	getUserModels().then((models) => (availableModels = models));
+	const interval = setInterval(saveNote, 1000);
+	return () => {
+		clearInterval(interval);
+	};
+});
+
+beforeNavigate(async () => {
+	if (isDirty) {
+		await saveNote();
+	}
+});
 
 afterNavigate(() => {
 	if (data.id) loadNote(data.id);
 });
 
+const saveNote = async () => {
+	if (!isDirty || isSaving || !pendingContent) return;
+	isSaving = true;
+	try {
+		await noteCtx.local.saveContent(data.id, pendingContent, pendingText);
+		isDirty = false;
+	} catch (e) {
+		console.error("Failed to save note:", e);
+		toast.error("Failed to save note automatically.");
+	} finally {
+		isSaving = false;
+	}
+};
+
 const onUpdate = () => {
-	const content = editor?.getJSON();
-	const contentText = editor?.getText();
-	if (!content) return;
-	noteCtx.local.saveContent(data.id, content, contentText);
+	pendingContent = editor?.getJSON();
+	pendingText = editor?.getText() || "";
+	isDirty = true;
 };
 
 const editor = createEditor({
 	onUpdate,
 	onFileUpload: (fileType) => onFileUpload(fileType, data.id),
+	callAI,
 });
 
 const loadNote = async (id: string) => {
-	note = await noteCtx.local.fetchById(id);
-	if (!note) return;
-	const content = await noteCtx.local.getContent(id);
-	editor?.commands.setContent(content, { contentType: "json" });
+	isContentReady = false;
+	isNotFound = false;
+	try {
+		note = noteCtx.list.find((n) => n.id === data.id) as LocalNoteMeta;
+		if (note === null) note = await noteCtx.local.fetchById(id);
+		if (!note) {
+			isNotFound = true;
+			return;
+		}
+		const content = await noteCtx.local.getContent(id);
+		editor?.commands.setContent(content, { contentType: "json" });
+		isContentReady = true;
+	} catch (e) {
+		console.error("Failed to load note:", e);
+		toast.error("Failed to load note.");
+		isNotFound = true;
+	}
 };
 const { data } = $props();
 </script>
@@ -55,10 +108,28 @@ const { data } = $props();
 </Topbar>
 
 <div id="editor-scroll-container" class="flex-1 scrollbar-thin w-full max-h-[calc(100dvh-4rem)] overflow-y-auto overflow-x-hidden">
-  <Edra {editor}>
-    <Edra.DragHandle class="transition-all duration-300" />
-    <Edra.BubbleMenu />
-    <Edra.ToC />
-    <Edra.Content class="max-w-3xl mx-auto w-full px-4 pb-32 min-h-[calc(100dvh-10rem)] *:outline-none" />
-  </Edra>
+  {#if isNotFound}
+    <div class="flex flex-col items-center justify-center pt-24 space-y-4">
+      <h2 class="text-2xl font-semibold">Note not found</h2>
+      <p class="text-muted-foreground">The note you are looking for does not exist or could not be loaded.</p>
+      <Button href="/">Go back to Home</Button>
+    </div>
+  {:else if !isContentReady}
+    <div class="max-w-3xl mx-auto w-full px-4 pt-12 space-y-4">
+      <Skeleton class="h-10 w-3/4" />
+      <Skeleton class="h-6 w-full" />
+      <Skeleton class="h-6 w-5/6" />
+      <Skeleton class="h-6 w-full" />
+      <Skeleton class="h-6 w-4/5" />
+      <Skeleton class="h-6 w-full" />
+    </div>
+  {:else}
+    <Edra {editor}>
+      <Edra.DragHandle class="transition-all duration-300" />
+      <Edra.BubbleMenu />
+      <Edra.ToC />
+      <Edra.UseAI {availableModels} />
+      <Edra.Content class="max-w-3xl mx-auto w-full px-4 pb-32 min-h-[calc(100dvh-10rem)] *:outline-none" />
+    </Edra>
+  {/if}
 </div>
