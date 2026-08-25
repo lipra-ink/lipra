@@ -3,11 +3,19 @@ import ChevronLeft from "@lucide/svelte/icons/chevron-left";
 import { toast } from "@nota/ui";
 import { BarSpinner, Github, Google } from "@nota/ui/icons/index.js";
 import { Button } from "@nota/ui/shadcn/button/index.js";
+import { Input } from "@nota/ui/shadcn/input/index.js";
+import { Label } from "@nota/ui/shadcn/label/index.js";
+import { Separator } from "@nota/ui/shadcn/separator/index.js";
 import { cn } from "@nota/ui/utils";
+import { Turnstile } from "svelte-turnstile";
 import { AppLogo, TiltCard } from "#components/custom/index.js";
 import Particles from "#components/custom/landing/particles.svelte";
 import { authClient } from "#lib/auth-client.js";
-import { PUBLIC_NOTA_APP_URL, PUBLIC_NOTA_URL } from "$app/env/public";
+import {
+	PUBLIC_NOTA_APP_URL,
+	PUBLIC_NOTA_URL,
+	PUBLIC_TURNSILE_SITE_KEY,
+} from "$app/env/public";
 import { resolve } from "$app/paths";
 import { page } from "$app/state";
 
@@ -57,7 +65,10 @@ $effect(() => {
 	}
 });
 
-let loadingProvider = $state<"google" | "github" | null>(null);
+let loadingProvider = $state<"google" | "github" | "email" | null>(null);
+let email = $state("");
+let password = $state("");
+let captchaToken = $state("");
 
 $effect(() => {
 	const error =
@@ -70,11 +81,40 @@ $effect(() => {
 	}
 });
 
-const handleSignIn = async (provider: "google" | "github") => {
+const handleSignIn = async (provider: "google" | "github" | "email") => {
 	if (loadingProvider) return;
 
 	loadingProvider = provider;
 	try {
+		if (provider === "email") {
+			if (!captchaToken) {
+				toast.error("Please complete the captcha.");
+				loadingProvider = null;
+				return;
+			}
+			const { error } = await authClient.signIn.email({
+				email,
+				password,
+				fetchOptions: {
+					headers: {
+						"x-captcha-response": captchaToken,
+					},
+					onError: (ctx) => {
+						const msg =
+							ctx.error?.message || "Failed to sign in. Please try again.";
+						toast.error(msg);
+					},
+				},
+			});
+
+			if (error) {
+				toast.error(error.message || "Failed to sign in. Please try again.");
+			} else {
+				window.location.href = callbackURL;
+			}
+			return;
+		}
+
 		const { error } = await authClient.signIn.social({
 			provider,
 			callbackURL,
@@ -124,8 +164,9 @@ const handleSignIn = async (provider: "google" | "github") => {
     </Button>
     <TiltCard
       scale={1.0125}
-      tiltLimit={10}
-      class="bg-card/50 mx-auto w-full max-w-sm space-y-4 rounded-xl p-8"
+      tiltLimit={5}
+      spotlight={false}
+      class="bg-card/50 mx-auto w-full max-w-md space-y-4 rounded-xl p-8"
     >
       <AppLogo />
       <div class="flex flex-col space-y-1">
@@ -135,8 +176,51 @@ const handleSignIn = async (provider: "google" | "github") => {
         </p>
       </div>
       <div class="space-y-2">
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <Label for="email">Email</Label>
+            <Input id="email" type="email" placeholder="m@example.com" bind:value={email} />
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <Label for="password">Password</Label>
+              <a href="/password-reset" class="text-sm font-medium underline-offset-4 hover:underline">Forgot password?</a>
+            </div>
+            <Input id="password" type="password" bind:value={password} />
+          </div>
+          <div class="flex justify-center">
+            <Turnstile
+              siteKey={PUBLIC_TURNSILE_SITE_KEY}
+              on:turnstile-callback={(e) => {
+                captchaToken = e.detail.token;
+              }}
+            />
+          </div>
+          <Button
+            class="w-full"
+            disabled={loadingProvider !== null || !captchaToken}
+            onclick={() => handleSignIn("email")}
+          >
+            {#if loadingProvider === "email"}
+              <BarSpinner size={16} />
+            {:else}
+              Sign In
+            {/if}
+          </Button>
+        </div>
+
+        <div class="relative">
+          <div class="absolute inset-0 flex items-center">
+            <Separator class="w-full" />
+          </div>
+          <div class="relative flex justify-center text-xs uppercase">
+            <span class="bg-card/50 px-2 text-muted-foreground">Or continue with</span>
+          </div>
+        </div>
+
         <Button
           class="w-full"
+          variant="outline"
           disabled={loadingProvider !== null}
           onclick={() => handleSignIn("google")}
         >
@@ -145,10 +229,11 @@ const handleSignIn = async (provider: "google" | "github") => {
           {:else}
             <Google />
           {/if}
-          Continue with Google
+          Google
         </Button>
         <Button
           class="w-full"
+          variant="outline"
           disabled={loadingProvider !== null}
           onclick={() => handleSignIn("github")}
         >
@@ -157,8 +242,12 @@ const handleSignIn = async (provider: "google" | "github") => {
           {:else}
             <Github  /> 
           {/if}
-          Continue with GitHub
+          GitHub
         </Button>
+      </div>
+      <div class="mt-4 text-center text-sm">
+        Don't have an account?
+        <a href="/signup" class="underline underline-offset-4">Sign up</a>
       </div>
       <span class="mt-8 text-sm text-muted-foreground">
         By clicking continue, you agree to our
