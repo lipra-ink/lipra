@@ -1,5 +1,6 @@
 import { cache } from "@lipra/cache";
 import { createMiddleware } from "hono/factory";
+import { isTrustedOrigin } from "./origins";
 import { banIP, getIP } from "./security";
 
 const WINDOW_IN_SECONDS = 60;
@@ -12,11 +13,7 @@ export const rateLimitMiddleware = createMiddleware(async (c, next) => {
 		return next();
 	}
 
-	const origin = c.req.header("Origin") || "";
-	const isKnownOrigin =
-		origin.endsWith(".lipra.ink") ||
-		origin === "tauri://localhost" ||
-		origin === "https://tauri.localhost";
+	const isKnownOrigin = isTrustedOrigin(c.req.header("Origin"));
 
 	const limit = isKnownOrigin ? KNOWN_LIMIT : UNKNOWN_LIMIT;
 

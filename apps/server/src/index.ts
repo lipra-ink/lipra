@@ -13,6 +13,7 @@ import { bodyLimit } from "hono/body-limit";
 import { upgradeWebSocket, websocket } from "hono/bun";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
+import { isTrustedOrigin } from "./middleware/origins";
 import { rateLimitMiddleware } from "./middleware/rate-limiter";
 import { banMiddleware, pathBlacklistMiddleware } from "./middleware/security";
 import { createAiSseRoute } from "./routes/ai-sse";
@@ -28,15 +29,7 @@ app.use("/*", rateLimitMiddleware);
 app.use(
 	"/*",
 	cors({
-		origin: (origin) => {
-			if (origin.endsWith(".lipra.ink")) return origin;
-			if (
-				origin === "tauri://localhost" ||
-				origin === "https://tauri.localhost"
-			)
-				return origin;
-			return env.CORS_ORIGIN;
-		},
+		origin: (origin) => (isTrustedOrigin(origin) ? origin : env.CORS_ORIGIN),
 		allowMethods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD"],
 		allowHeaders: [
 			"Content-Type",

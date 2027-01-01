@@ -18,7 +18,7 @@ import {
 } from "@lipra/email";
 import { env } from "@lipra/env/server";
 import { checkout, polar, portal, webhooks } from "@polar-sh/better-auth";
-import { betterAuth } from "better-auth";
+import { type Auth, type BetterAuthOptions, betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import {
 	bearer,
@@ -31,6 +31,26 @@ import { polarClient } from "./lib/payments";
 
 const WEBHOOK_EVENT_CACHE_PREFIX = "polar:event";
 const USER_QUOTA_CACHE_PREFIX = "user_quota";
+
+const TRUSTED_ORIGINS = (() => {
+	const origins = new Set([
+		env.CORS_ORIGIN,
+		"tauri://localhost",
+		"https://tauri.localhost",
+	]);
+	try {
+		const { protocol, hostname } = new URL(env.CORS_ORIGIN);
+		const labels = hostname.split(".");
+		if (labels.length > 1) {
+			const apexDomain = labels.slice(-2).join(".");
+			origins.add(`${protocol}//${apexDomain}`);
+			origins.add(`${protocol}//*.${apexDomain}`);
+		}
+	} catch {
+		// Invalid CORS_ORIGIN is already caught by env validation
+	}
+	return [...origins];
+})();
 
 const acquireWebhookEventLock = async (
 	eventId: string,
@@ -60,9 +80,9 @@ const deleteCachedUserQuota = async (userId: string): Promise<void> => {
 	}
 };
 
-export function createAuth() {
+export function createAuth(): Auth {
 	const db = createDb();
-	return betterAuth({
+	return betterAuth<BetterAuthOptions>({
 		database: drizzleAdapter(db, {
 			provider: "pg",
 			schema: schema,
@@ -127,12 +147,7 @@ export function createAuth() {
 				clientSecret: env.GOOGLE_CLIENT_SECRET,
 			},
 		},
-		trustedOrigins: [
-			env.CORS_ORIGIN.replace("www", "*"),
-			env.CORS_ORIGIN,
-			"tauri://localhost",
-			"https://tauri.localhost",
-		],
+		trustedOrigins: TRUSTED_ORIGINS,
 		emailAndPassword: {
 			enabled: true,
 			requireEmailVerification: true,
@@ -481,4 +496,4 @@ export function createAuth() {
 	});
 }
 
-export const auth = createAuth();
+export const auth: Auth = createAuth();
