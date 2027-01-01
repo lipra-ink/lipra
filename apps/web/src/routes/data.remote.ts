@@ -31,11 +31,11 @@ export const getArtefacts = query(async () => {
 		console.log("[data.remote.ts] Fetching latest release from GitHub API...");
 		// Call Github API to get latest release
 		const res = await fetch(
-			"https://api.github.com/repos/Tsuzat/Nota/releases/latest",
+			"https://api.github.com/repos/lipra-ink/lipra/releases/latest",
 			{
 				headers: {
 					Authorization: `Bearer ${GITHUB_API_TOKEN}`,
-					"User-Agent": "Nota-Release-Fetcher",
+					"User-Agent": "Lipra-Release-Fetcher",
 					Accept: "application/vnd.github+json",
 				},
 			},

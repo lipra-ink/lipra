@@ -9,10 +9,10 @@ export const openSigninDevice = () => {
 import {
 	Dialog,
 	DialogContent,
-} from "@nota/ui/shadcn/dialog/index.ts";
+} from "@lipra/ui/shadcn/dialog/index.ts";
 import type { DeviceAuthState } from "#lib/device-auth.ts";
 import { startDeviceAuth } from "#lib/device-auth.ts";
-import { Button } from "@nota/ui/shadcn/button/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
 import { fade, scale, slide } from "svelte/transition";
 import CheckCircle2 from "@lucide/svelte/icons/check-circle-2";
 import MonitorSmartphone from "@lucide/svelte/icons/monitor-smartphone";
@@ -76,7 +76,7 @@ $effect(() => {
 						<MonitorSmartphone class="size-8 text-primary" />
 					</div>
 					<div class="text-center space-y-2">
-						<h1 class="text-3xl font-bold tracking-tight">Sign in to Nota</h1>
+						<h1 class="text-3xl font-bold tracking-tight">Sign in to Lipra</h1>
 						<p class="text-sm text-muted-foreground">
 							Authenticate via your browser to get started.
 						</p>

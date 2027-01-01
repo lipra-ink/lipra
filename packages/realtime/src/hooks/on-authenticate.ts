@@ -1,6 +1,6 @@
 import type { onAuthenticatePayload } from "@hocuspocus/server";
-import { auth } from "@nota/auth";
-import { getNoteUserPermission } from "@nota/db/data/permissions";
+import { auth } from "@lipra/auth";
+import { getNoteUserPermission } from "@lipra/db/data/permissions";
 
 export const onAuthenticate = async (data: onAuthenticatePayload) => {
 	const { token, requestHeaders, documentName, connectionConfig } = data;

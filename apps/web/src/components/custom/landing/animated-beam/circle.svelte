@@ -1,6 +1,6 @@
 <script lang="ts">
-import * as Tooltip from "@nota/ui/shadcn/tooltip/index.ts";
-import { cn } from "@nota/ui/utils";
+import * as Tooltip from "@lipra/ui/shadcn/tooltip/index.ts";
+import { cn } from "@lipra/ui/utils";
 import type { Snippet } from "svelte";
 
 interface Props {

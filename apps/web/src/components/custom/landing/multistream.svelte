@@ -3,7 +3,7 @@ import Briefcase from "@lucide/svelte/icons/briefcase";
 import User from "@lucide/svelte/icons/user";
 import UserLock from "@lucide/svelte/icons/user-lock";
 import Users from "@lucide/svelte/icons/users";
-import { cn } from "@nota/ui/utils";
+import { cn } from "@lipra/ui/utils";
 import AppLogo from "../app-logo.svelte";
 import { AnimatedBeam, Circle } from "./animated-beam";
 
@@ -70,7 +70,7 @@ let div7Ref: HTMLDivElement | null = $state(null);
       </Circle>
     </div>
     <div class="flex flex-col justify-center">
-      <Circle bind:ref={div6Ref} content="Nota">
+      <Circle bind:ref={div6Ref} content="Lipra">
         <AppLogo showLogo={false} />
       </Circle>
     </div>

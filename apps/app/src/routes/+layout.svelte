@@ -1,13 +1,13 @@
 <script lang="ts">
 import { QueryClientProvider } from "@tanstack/svelte-query";
 import "../app.css";
-import { ModeWatcher } from "@nota/ui";
-import ConfirmDelete from "@nota/ui/custom/dialogs/confirm-delete.svelte";
-import { BarSpinner } from "@nota/ui/icons/index.js";
-import * as Sidebar from "@nota/ui/shadcn/sidebar/index.js";
-import { Toaster } from "@nota/ui/shadcn/sonner/index.js";
-import { TooltipProvider } from "@nota/ui/shadcn/tooltip/index.js";
-import { cn } from "@nota/ui/utils";
+import { ModeWatcher } from "@lipra/ui";
+import ConfirmDelete from "@lipra/ui/custom/dialogs/confirm-delete.svelte";
+import { BarSpinner } from "@lipra/ui/icons/index.js";
+import * as Sidebar from "@lipra/ui/shadcn/sidebar/index.js";
+import { Toaster } from "@lipra/ui/shadcn/sonner/index.js";
+import { TooltipProvider } from "@lipra/ui/shadcn/tooltip/index.js";
+import { cn } from "@lipra/ui/utils";
 import { type Component, onMount } from "svelte";
 import { getAuthSession, isSignedIn } from "#lib/auth-session.svelte.js";
 import {
@@ -31,7 +31,7 @@ import { DataProviders } from "#lib/providers/index.js";
 import { setTheme } from "#lib/theme.ts";
 import { ISDESKTOP } from "#lib/utils.js";
 import { setCorrectWindowMode } from "#lib/window.ts";
-import { PUBLIC_NOTA_URL } from "$app/env/public";
+import { PUBLIC_LIPRA_URL } from "$app/env/public";
 
 const { children } = $props();
 let open = $state(true);
@@ -52,8 +52,8 @@ $effect(() => {
 	if (!ISDESKTOP && !session.isPending && !isSignedIn()) {
 		const returnUrl = typeof window !== "undefined" ? window.location.href : "";
 		const signinUrl = returnUrl
-			? `${PUBLIC_NOTA_URL}/signin?redirectTo=${encodeURIComponent(returnUrl)}`
-			: `${PUBLIC_NOTA_URL}/signin`;
+			? `${PUBLIC_LIPRA_URL}/signin?redirectTo=${encodeURIComponent(returnUrl)}`
+			: `${PUBLIC_LIPRA_URL}/signin`;
 		window.location.href = signinUrl;
 	}
 });

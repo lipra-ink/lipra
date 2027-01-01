@@ -1,16 +1,16 @@
-import { deleteCachedUserQuota } from "@nota/cache/user_quota";
+import { deleteCachedUserQuota } from "@lipra/cache/user_quota";
 import {
 	createAsset,
 	deleteAsset,
 	getAssetById,
 	getAssets,
 	getStorageStats,
-} from "@nota/db/data/assets";
-import { getNotesMeta } from "@nota/db/data/notes";
-import { getNoteUserPermission } from "@nota/db/data/permissions";
-import { incrementUserStorage } from "@nota/db/data/user_quota";
-import { isWorkspaceOwner } from "@nota/db/data/workspace";
-import { env } from "@nota/env/server";
+} from "@lipra/db/data/assets";
+import { getNotesMeta } from "@lipra/db/data/notes";
+import { getNoteUserPermission } from "@lipra/db/data/permissions";
+import { incrementUserStorage } from "@lipra/db/data/user_quota";
+import { isWorkspaceOwner } from "@lipra/db/data/workspace";
+import { env } from "@lipra/env/server";
 import { ORPCError } from "@orpc/server";
 import { nanoid } from "nanoid";
 import { z } from "zod";
@@ -207,7 +207,7 @@ export const storageRouter = {
 				// Actually wait, assets don't have decrement trigger right now.
 				// We should decrement the owner quota.
 				const { decrementUserStorage } = await import(
-					"@nota/db/data/user_quota"
+					"@lipra/db/data/user_quota"
 				);
 				await decrementUserStorage(asset.workspaceOwnerId, asset.size).catch(
 					console.error,

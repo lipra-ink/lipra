@@ -1,10 +1,10 @@
-import { callAI } from "@nota/ai";
-import { auth } from "@nota/auth";
-import { invalidateAiLedgerCache } from "@nota/cache/ai_ledger";
-import { deleteCachedUserQuota } from "@nota/cache/user_quota";
-import { recordAiUsageAndDeduct } from "@nota/db/data/ai_ledger";
-import { getUserQuota, parseCents } from "@nota/db/data/user_quota";
-import { env } from "@nota/env/server";
+import { callAI } from "@lipra/ai";
+import { auth } from "@lipra/auth";
+import { invalidateAiLedgerCache } from "@lipra/cache/ai_ledger";
+import { deleteCachedUserQuota } from "@lipra/cache/user_quota";
+import { recordAiUsageAndDeduct } from "@lipra/db/data/ai_ledger";
+import { getUserQuota, parseCents } from "@lipra/db/data/user_quota";
+import { env } from "@lipra/env/server";
 import { Hono } from "hono";
 import { streamSSE } from "hono/streaming";
 
@@ -29,16 +29,16 @@ const AI_TIMEOUT_MS = 180_000;
 const HEARTBEAT_MS = 15_000;
 
 const buildProvider = () => {
-	const p = env.NOTA_AI_PROVIDER;
-	const baseURL = env.NOTA_AI_ENDPOINT || undefined;
+	const p = env.LIPRA_AI_PROVIDER;
+	const baseURL = env.LIPRA_AI_ENDPOINT || undefined;
 	if (p === "other") {
-		if (!baseURL) throw new Error("NOTA_AI_ENDPOINT required");
+		if (!baseURL) throw new Error("LIPRA_AI_ENDPOINT required");
 		return {
 			provider: "other" as const,
 			baseURL,
-			apiKey: env.NOTA_AI_API_KEY,
-			modelId: env.NOTA_AI_MODEL_ID,
-			name: "nota" as const,
+			apiKey: env.LIPRA_AI_API_KEY,
+			modelId: env.LIPRA_AI_MODEL_ID,
+			name: "lipra" as const,
 		};
 	}
 	return {
@@ -49,8 +49,8 @@ const buildProvider = () => {
 			| "deepseek"
 			| "grok"
 			| "kimi",
-		apiKey: env.NOTA_AI_API_KEY,
-		modelId: env.NOTA_AI_MODEL_ID,
+		apiKey: env.LIPRA_AI_API_KEY,
+		modelId: env.LIPRA_AI_MODEL_ID,
 	};
 };
 
@@ -142,8 +142,8 @@ export const createAiSseRoute = () => {
 						computeCosts(
 							it,
 							ot,
-							env.NOTA_AI_INPUT_COST,
-							env.NOTA_AI_OUTPUT_COST,
+							env.LIPRA_AI_INPUT_COST,
+							env.LIPRA_AI_OUTPUT_COST,
 						);
 					try {
 						const ledger = await recordAiUsageAndDeduct({

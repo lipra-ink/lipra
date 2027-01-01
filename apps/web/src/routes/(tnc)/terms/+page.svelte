@@ -2,8 +2,8 @@
 import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 import FileText from "@lucide/svelte/icons/file-text";
 import Mail from "@lucide/svelte/icons/mail";
-import { ToggleMode } from "@nota/ui";
-import { Button } from "@nota/ui/shadcn/button/index.ts";
+import { ToggleMode } from "@lipra/ui";
+import { Button } from "@lipra/ui/shadcn/button/index.ts";
 import { AppLogo } from "#components/custom/index.ts";
 import { resolve } from "$app/paths";
 
@@ -25,12 +25,12 @@ const sections = [
 </script>
 
 <svelte:head>
-  <title>Terms of Service | Nota — Fast, Lightweight Note-Taking App</title>
+  <title>Terms of Service | Lipra — Fast, Lightweight Note-Taking App</title>
   <meta
     name="description"
-    content="Read the Terms of Service for Nota note-taking application. Information on account usage, local-first storage, AI BYOK integrations, and subscription billing."
+    content="Read the Terms of Service for Lipra note-taking application. Information on account usage, local-first storage, AI BYOK integrations, and subscription billing."
   />
-  <link rel="canonical" href="https://nota.ink/terms" />
+  <link rel="canonical" href="https://lipra.ink/terms" />
   <meta
     name="robots"
     content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
@@ -38,27 +38,27 @@ const sections = [
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://nota.ink/terms" />
+  <meta property="og:url" content="https://lipra.ink/terms" />
   <meta
     property="og:title"
-    content="Terms of Service | Nota — Fast, Lightweight Note-Taking App"
+    content="Terms of Service | Lipra — Fast, Lightweight Note-Taking App"
   />
   <meta
     property="og:description"
-    content="Read the Terms of Service for Nota note-taking application. Information on account usage, local-first storage, AI BYOK integrations, and subscription billing."
+    content="Read the Terms of Service for Lipra note-taking application. Information on account usage, local-first storage, AI BYOK integrations, and subscription billing."
   />
-  <meta property="og:site_name" content="Nota" />
-  <meta property="og:image" content="https://nota.ink/previews/dark.webp" />
+  <meta property="og:site_name" content="Lipra" />
+  <meta property="og:image" content="https://lipra.ink/previews/dark.webp" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://nota.ink/terms" />
-  <meta name="twitter:title" content="Terms of Service | Nota" />
+  <meta name="twitter:url" content="https://lipra.ink/terms" />
+  <meta name="twitter:title" content="Terms of Service | Lipra" />
   <meta
     name="twitter:description"
-    content="Read the Terms of Service for Nota note-taking application."
+    content="Read the Terms of Service for Lipra note-taking application."
   />
-  <meta name="twitter:image" content="https://nota.ink/previews/dark.webp" />
+  <meta name="twitter:image" content="https://lipra.ink/previews/dark.webp" />
 
   <!-- Google Search Console Verification Meta Placeholder -->
   <!-- Replace content value with your actual Google Search Console verification code -->
@@ -71,15 +71,15 @@ const sections = [
       "@graph": [
         {
           "@type": "WebPage",
-          "@id": "https://nota.ink/terms",
-          "url": "https://nota.ink/terms",
-          "name": "Terms of Service | Nota",
-          "description": "Terms of Service for Nota note-taking application.",
+          "@id": "https://lipra.ink/terms",
+          "url": "https://lipra.ink/terms",
+          "name": "Terms of Service | Lipra",
+          "description": "Terms of Service for Lipra note-taking application.",
           "isPartOf": {
             "@type": "WebSite",
-            "@id": "https://nota.ink/#website",
-            "url": "https://nota.ink/",
-            "name": "Nota"
+            "@id": "https://lipra.ink/#website",
+            "url": "https://lipra.ink/",
+            "name": "Lipra"
           }
         },
         {
@@ -89,13 +89,13 @@ const sections = [
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://nota.ink/"
+              "item": "https://lipra.ink/"
             },
             {
               "@type": "ListItem",
               "position": 2,
               "name": "Terms of Service",
-              "item": "https://nota.ink/terms"
+              "item": "https://lipra.ink/terms"
             }
           ]
         }
@@ -137,7 +137,7 @@ const sections = [
       Terms of Service
     </h1>
     <p class="mt-3 text-base text-muted-foreground sm:text-lg">
-      Please read these terms carefully before using Nota. Last updated: <span
+      Please read these terms carefully before using Lipra. Last updated: <span
         class="font-semibold text-foreground">{lastUpdated}</span
       >.
     </p>
@@ -162,7 +162,7 @@ const sections = [
         </h2>
         <div class="space-y-3 text-sm sm:text-base text-muted-foreground">
           <p>
-            By accessing or using the Nota web application, desktop client
+            By accessing or using the Lipra web application, desktop client
             (macOS, Windows, Linux), or any associated services (collectively,
             the "Service"), you agree to be bound by these Terms of Service
             ("Terms"). If you do not agree to these Terms, you must immediately
@@ -191,7 +191,7 @@ const sections = [
         </h2>
         <div class="space-y-4 text-sm sm:text-base text-muted-foreground">
           <p>
-            Nota is a lightweight, high-performance note-taking application
+            Lipra is a lightweight, high-performance note-taking application
             featuring rich text editing, AI capabilities, local storage, and
             cloud synchronization.
           </p>
@@ -241,9 +241,9 @@ const sections = [
           <p>
             You are solely responsible for all activities occurring under your
             account. Notify us immediately at <a
-              href="mailto:contact@nota.ink"
+              href="mailto:contact@lipra.ink"
               class="text-primary font-medium hover:underline"
-              >contact@nota.ink</a
+              >contact@lipra.ink</a
             > if you suspect unauthorized access.
           </p>
         </div>
@@ -267,11 +267,11 @@ const sections = [
           <p>
             <strong class="text-foreground"
               >You retain 100% ownership of your content.</strong
-            > Nota does not claim any intellectual property rights over the text,
+            > Lipra does not claim any intellectual property rights over the text,
             media, documents, or files you create or upload in the app.
           </p>
           <p>
-            By uploading cloud notes or sharing workspaces, you grant Nota a
+            By uploading cloud notes or sharing workspaces, you grant Lipra a
             limited, worldwide, non-exclusive license strictly necessary to
             store, transmit, format, and display your content to you and your
             authorized collaborators.
@@ -295,7 +295,7 @@ const sections = [
         </h2>
         <div class="space-y-3 text-sm sm:text-base text-muted-foreground">
           <p>
-            Nota features an AI assistant powered by third-party model providers
+            Lipra features an AI assistant powered by third-party model providers
             (such as OpenAI, Anthropic, or Google). We operate on a Bring Your
             Own Key (BYOK) model alongside optional bundled credits.
           </p>
@@ -307,7 +307,7 @@ const sections = [
               directly on your provider account.
             </li>
             <li>
-              <strong class="text-foreground">No Model Training:</strong> Nota does
+              <strong class="text-foreground">No Model Training:</strong> Lipra does
               not train proprietary AI models on your private notes or prompts.
             </li>
             <li>
@@ -335,13 +335,13 @@ const sections = [
         </h2>
         <div class="space-y-3 text-sm sm:text-base text-muted-foreground">
           <p>
-            Nota is built with a local-first architecture. Local notes created
+            Lipra is built with a local-first architecture. Local notes created
             in the Desktop application are stored directly on your computer's
             storage drive.
           </p>
           <p>
             You are responsible for keeping local backups of your local-only
-            notes. Nota is not liable for data loss resulting from hardware
+            notes. Lipra is not liable for data loss resulting from hardware
             failure, local file deletion, or OS corruption on your local device.
           </p>
         </div>
@@ -391,7 +391,7 @@ const sections = [
           Acceptable Use & Prohibited Conduct
         </h2>
         <div class="space-y-3 text-sm sm:text-base text-muted-foreground">
-          <p>When using Nota, you agree not to engage in any activity that:</p>
+          <p>When using Lipra, you agree not to engage in any activity that:</p>
           <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm pl-2">
             <li>
               Violates any local, national, or international law or regulation.
@@ -429,12 +429,12 @@ const sections = [
         <div class="space-y-3 text-sm sm:text-base text-muted-foreground">
           <p>
             THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS
-            WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. NOTA DISCLAIMS
+            WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. LIPRA DISCLAIMS
             ALL WARRANTIES INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR
             PURPOSE, AND NON-INFRINGEMENT.
           </p>
           <p>
-            IN NO EVENT SHALL NOTA, ITS AUTHORS, OR AFFILIATES BE LIABLE FOR ANY
+            IN NO EVENT SHALL LIPRA, ITS AUTHORS, OR AFFILIATES BE LIABLE FOR ANY
             INDIRECT, INCIDENTAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOSS OF
             DATA, PROFITS, OR BUSINESS OPPORTUNITIES ARISING FROM YOUR USE OF
             THE SERVICE.
@@ -499,9 +499,9 @@ const sections = [
               Legal & Support Email
             </div>
             <a
-              href="mailto:contact@nota.ink"
+              href="mailto:contact@lipra.ink"
               class="text-base font-semibold text-primary hover:underline"
-              >contact@nota.ink</a
+              >contact@lipra.ink</a
             >
           </div>
         </div>
@@ -535,15 +535,15 @@ const sections = [
   <footer
     class="mt-16 flex flex-col items-center justify-between gap-4 border-t pt-6 text-xs text-muted-foreground sm:flex-row"
   >
-    <div>© 2026 Nota. All rights reserved.</div>
+    <div>© 2026 Lipra. All rights reserved.</div>
     <div class="flex items-center gap-4">
       <a href={resolve("/(tnc)/privacy")} class="hover:text-primary transition-colors"
         >Privacy Policy</a
       >
       <span>•</span>
       <a
-        href="mailto:contact@nota.ink"
-        class="hover:text-primary transition-colors">contact@nota.ink</a
+        href="mailto:contact@lipra.ink"
+        class="hover:text-primary transition-colors">contact@lipra.ink</a
       >
     </div>
   </footer>

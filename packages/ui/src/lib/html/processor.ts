@@ -412,7 +412,7 @@ export async function getHTMLBody(
  * - Complete <!DOCTYPE html> document structure
  * - Inter, DM Sans, and Fira Code font links
  * - KaTeX stylesheet link
- * - Complete Nota typography, callout, code, table, and print styles
+ * - Complete Lipra typography, callout, code, table, and print styles
  * - Pre-rendered body content (no client-side JS needed to view)
  */
 export async function getFullHTML(

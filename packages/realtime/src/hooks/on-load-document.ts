@@ -1,5 +1,5 @@
 import type { onLoadDocumentPayload } from "@hocuspocus/server";
-import { getContent } from "@nota/db/data/notes";
+import { getContent } from "@lipra/db/data/notes";
 import * as Y from "yjs";
 
 export const onLoadDocument = async (data: onLoadDocumentPayload) => {

@@ -1,7 +1,7 @@
 import { redis } from "bun";
 
 /**
- * Cache utilities for Nota
+ * Cache utilities for Lipra
  */
 export const cache = {
 	/**

@@ -1,5 +1,5 @@
-import type { NoteMeta as CloudNoteMeta } from "@nota/db/data/notes";
-import type { LocalNoteMeta } from "@nota/db-local/types";
+import type { NoteMeta as CloudNoteMeta } from "@lipra/db/data/notes";
+import type { LocalNoteMeta } from "@lipra/db-local/types";
 import { getContext, setContext } from "svelte";
 import { isSignedIn } from "#lib/auth-session.svelte.ts";
 import { CloudNotes } from "./cloud/notes.svelte";

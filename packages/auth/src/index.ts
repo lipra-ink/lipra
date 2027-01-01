@@ -1,5 +1,5 @@
 import { passkey } from "@better-auth/passkey";
-import { createDb } from "@nota/db";
+import { createDb } from "@lipra/db";
 import {
 	AI_CREDIT_TOPUP_CENTS,
 	addAiCredits,
@@ -7,16 +7,16 @@ import {
 	findUserIdByCustomerOrEmail,
 	PRO_STORAGE_BYTES,
 	setUserPlanTier,
-} from "@nota/db/data/user_quota";
-import { userInit } from "@nota/db/data/utils";
-import * as schema from "@nota/db/schema/auth";
+} from "@lipra/db/data/user_quota";
+import { userInit } from "@lipra/db/data/utils";
+import * as schema from "@lipra/db/schema/auth";
 import {
 	getExistingUserSignupTemplate,
 	getPasswordResetTemplate,
 	getSignupVerificationTemplate,
 	sendEmail,
-} from "@nota/email";
-import { env } from "@nota/env/server";
+} from "@lipra/email";
+import { env } from "@lipra/env/server";
 import { checkout, polar, portal, webhooks } from "@polar-sh/better-auth";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
@@ -183,7 +183,7 @@ export function createAuth() {
 				secure: true,
 				httpOnly: true,
 			},
-			cookiePrefix: "nota_ink",
+			cookiePrefix: "lipra_ink",
 			ipAddress: {
 				ipAddressHeaders: ["cf-connecting-ip"],
 			},
@@ -199,7 +199,7 @@ export function createAuth() {
 							return "localhost";
 						}
 					})(),
-				rpName: "Nota",
+				rpName: "Lipra",
 			}),
 			bearer(),
 			lastLoginMethod(),
@@ -212,7 +212,7 @@ export function createAuth() {
 				expiresIn: "10m",
 				interval: "5s",
 				validateClient: async (clientId) => {
-					return clientId === "nota-desktop";
+					return clientId === "lipra-desktop";
 				},
 			}),
 			polar({

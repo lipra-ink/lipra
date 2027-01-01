@@ -3,16 +3,16 @@ import CircleUser from "@lucide/svelte/icons/circle-user";
 import LogOut from "@lucide/svelte/icons/log-out";
 import Moon from "@lucide/svelte/icons/moon-star";
 import Sun from "@lucide/svelte/icons/sun";
-import { SimpleToolTip, toggleMode } from "@nota/ui";
+import { SimpleToolTip, toggleMode } from "@lipra/ui";
 import {
 	MovingLogin,
 	MovingSettings,
 	MovingTrash,
-} from "@nota/ui/icons/index.js";
-import * as Avatar from "@nota/ui/shadcn/avatar/index.ts";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import * as DropdownMenu from "@nota/ui/shadcn/dropdown-menu/index.ts";
-import * as Sidebar from "@nota/ui/shadcn/sidebar/index.ts";
+} from "@lipra/ui/icons/index.js";
+import * as Avatar from "@lipra/ui/shadcn/avatar/index.ts";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import * as DropdownMenu from "@lipra/ui/shadcn/dropdown-menu/index.ts";
+import * as Sidebar from "@lipra/ui/shadcn/sidebar/index.ts";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { authClient } from "#lib/auth-client.ts";
 import { getAuthSession, isSignedIn } from "#lib/auth-session.svelte.ts";
@@ -20,7 +20,7 @@ import { openTrash } from "#lib/components/dialogs/transhed.svelte";
 import { getNotesContext } from "#lib/data/notes.svelte.ts";
 import { getKeyboardShortcut } from "#lib/utils.ts";
 import { setCorrectWindowMode } from "#lib/window.ts";
-import { PUBLIC_NOTA_URL } from "$app/env/public";
+import { PUBLIC_LIPRA_URL } from "$app/env/public";
 import { getGlobalSettings, openSigninDevice } from "../dialogs";
 
 let isTrashHovered = $state(false);
@@ -168,7 +168,7 @@ function getUserIntials(name?: string) {
                 <DropdownMenu.Group>
                   <DropdownMenu.Item
                     onclick={async () => {
-                      await openUrl(PUBLIC_NOTA_URL + "/account");
+                      await openUrl(PUBLIC_LIPRA_URL + "/account");
                     }}
                   >
                     <CircleUser />

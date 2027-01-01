@@ -1,11 +1,11 @@
 <script lang="ts">
 import Check from "@lucide/svelte/icons/check";
 import LinkIcon from "@lucide/svelte/icons/link";
-import { toast } from "@nota/ui";
-import { Badge } from "@nota/ui/shadcn/badge/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import * as Card from "@nota/ui/shadcn/card/index.js";
-import { Separator } from "@nota/ui/shadcn/separator/index.js";
+import { toast } from "@lipra/ui";
+import { Badge } from "@lipra/ui/shadcn/badge/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import * as Card from "@lipra/ui/shadcn/card/index.js";
+import { Separator } from "@lipra/ui/shadcn/separator/index.js";
 import { resolve } from "$app/paths";
 
 let copied = $state(false);
@@ -25,7 +25,7 @@ async function copyArticleLink() {
 </script>
 
 <svelte:head>
-  <title>Why We Built Nota with Rust & Tauri Instead of Electron | Nota Blog</title>
+  <title>Why We Built Lipra with Rust & Tauri Instead of Electron | Lipra Blog</title>
   <meta
     name="description"
     content="How native webviews, Rust-powered storage, and direct macOS Foundation Models access reduced memory usage by 80% and enabled free on-device Apple Intelligence."
@@ -42,7 +42,7 @@ async function copyArticleLink() {
   </div>
 
   <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
-    Why We Built Nota with Rust and Tauri Instead of Electron
+    Why We Built Lipra with Rust and Tauri Instead of Electron
   </h1>
 
   <p class="text-lg text-muted-foreground leading-relaxed">
@@ -50,7 +50,7 @@ async function copyArticleLink() {
   </p>
 
   <div class="flex items-center justify-between border-y py-3 text-xs text-muted-foreground">
-    <span>By Tsuzat & The Nota Team</span>
+    <span>By Tsuzat & The Lipra Team</span>
     <Button variant="ghost" size="sm" class="h-7 text-xs gap-1.5" onclick={copyArticleLink}>
       {#if copied}
         <Check class="size-3.5 text-emerald-500" />
@@ -106,7 +106,7 @@ async function copyArticleLink() {
   </p>
 
   <p>
-    Under the hood, Nota handles local file system operations, SQLite database transactions, and file encryption natively within safe, highly optimized <strong>Rust threads</strong>. When you hit a global shortcut to capture a quick note, the app window mounts instantaneously—clocking under 50 milliseconds from invocation to an active text cursor.
+    Under the hood, Lipra handles local file system operations, SQLite database transactions, and file encryption natively within safe, highly optimized <strong>Rust threads</strong>. When you hit a global shortcut to capture a quick note, the app window mounts instantaneously—clocking under 50 milliseconds from invocation to an active text cursor.
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
@@ -114,11 +114,11 @@ async function copyArticleLink() {
   </h2>
 
   <p>
-    A native shell also changes what AI can do. On supported Apple Silicon Macs with Apple Intelligence enabled, Nota bridges directly to Apple's <strong>Foundation Models</strong>. Summaries and rewrites run on-device, for free, with no API key or subscription—and no note content leaves the Mac. Larger contexts can optionally use Apple's Private Cloud Compute, with automatic fallback to the local model.
+    A native shell also changes what AI can do. On supported Apple Silicon Macs with Apple Intelligence enabled, Lipra bridges directly to Apple's <strong>Foundation Models</strong>. Summaries and rewrites run on-device, for free, with no API key or subscription—and no note content leaves the Mac. Larger contexts can optionally use Apple's Private Cloud Compute, with automatic fallback to the local model.
   </p>
 
   <p>
-    For OpenAI, Anthropic, and Google models, Nota's BYOK mode connects directly to the provider. You choose the model and pay only for the tokens you use, without routing your writing through an intermediary AI subscription.
+    For OpenAI, Anthropic, and Google models, Lipra's BYOK mode connects directly to the provider. You choose the model and pay only for the tokens you use, without routing your writing through an intermediary AI subscription.
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">

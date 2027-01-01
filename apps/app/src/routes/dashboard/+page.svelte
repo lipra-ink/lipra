@@ -2,7 +2,7 @@
 import { createQuery } from "@tanstack/svelte-query";
 import { authClient } from "#lib/auth-client.js";
 import { orpc } from "#lib/orpc.js";
-import { PUBLIC_NOTA_URL } from "$app/env/public";
+import { PUBLIC_LIPRA_URL } from "$app/env/public";
 
 let customerState = $state<{ activeSubscriptions?: unknown[] } | null>(null);
 
@@ -12,7 +12,7 @@ const privateDataQuery = createQuery(() => orpc.privateData.queryOptions());
 
 $effect(() => {
 	if (!$sessionQuery.isPending && !$sessionQuery.data) {
-		window.location.href = `${PUBLIC_NOTA_URL}/signin`;
+		window.location.href = `${PUBLIC_LIPRA_URL}/signin`;
 	}
 });
 

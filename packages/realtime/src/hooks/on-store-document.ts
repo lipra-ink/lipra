@@ -1,6 +1,6 @@
 import type { onStoreDocumentPayload } from "@hocuspocus/server";
-import { mayCreateAutoCloudSnapshot } from "@nota/db/data/note_snapshots";
-import { updateContentState } from "@nota/db/data/notes";
+import { mayCreateAutoCloudSnapshot } from "@lipra/db/data/note_snapshots";
+import { updateContentState } from "@lipra/db/data/notes";
 import { redis } from "bun";
 import * as Y from "yjs";
 

@@ -3,22 +3,22 @@ import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 import ChevronLeft from "@lucide/svelte/icons/chevron-left";
 import Fingerprint from "@lucide/svelte/icons/fingerprint";
 import Mail from "@lucide/svelte/icons/mail";
-import { toast } from "@nota/ui";
-import { BarSpinner, Github, Google } from "@nota/ui/icons/index.js";
-import { Badge } from "@nota/ui/shadcn/badge/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import { Checkbox } from "@nota/ui/shadcn/checkbox/index.js";
-import { Input } from "@nota/ui/shadcn/input/index.js";
-import { Label } from "@nota/ui/shadcn/label/index.js";
-import { cn } from "@nota/ui/utils";
+import { toast } from "@lipra/ui";
+import { BarSpinner, Github, Google } from "@lipra/ui/icons/index.js";
+import { Badge } from "@lipra/ui/shadcn/badge/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import { Checkbox } from "@lipra/ui/shadcn/checkbox/index.js";
+import { Input } from "@lipra/ui/shadcn/input/index.js";
+import { Label } from "@lipra/ui/shadcn/label/index.js";
+import { cn } from "@lipra/ui/utils";
 import { onMount } from "svelte";
 import { Turnstile } from "svelte-turnstile";
 import { AppLogo, TiltCard } from "#components/custom/index.js";
 import Particles from "#components/custom/landing/particles.svelte";
 import { authClient } from "#lib/auth-client.js";
 import {
-	PUBLIC_NOTA_APP_URL,
-	PUBLIC_NOTA_URL,
+	PUBLIC_LIPRA_APP_URL,
+	PUBLIC_LIPRA_URL,
 	PUBLIC_TURNSILE_SITE_KEY,
 } from "$app/env/public";
 import { resolve } from "$app/paths";
@@ -28,19 +28,19 @@ const sessionQuery = authClient.useSession();
 
 const callbackURL = $derived.by(() => {
 	const callBack = page.url.searchParams.get("redirectTo");
-	const baseUrl = (PUBLIC_NOTA_URL || page.url.origin).replace(/\/+$/, "");
-	const appUrl = (PUBLIC_NOTA_APP_URL || "").replace(/\/+$/, "");
+	const baseUrl = (PUBLIC_LIPRA_URL || page.url.origin).replace(/\/+$/, "");
+	const appUrl = (PUBLIC_LIPRA_APP_URL || "").replace(/\/+$/, "");
 
 	if (!callBack) {
 		return baseUrl;
 	}
 
-	// If it's a path like "/device?user_code=abcf", prefix with PUBLIC_NOTA_URL
+	// If it's a path like "/device?user_code=abcf", prefix with PUBLIC_LIPRA_URL
 	if (callBack.startsWith("/")) {
 		return `${baseUrl}${callBack}`;
 	}
 
-	// If it's a URL matching PUBLIC_NOTA_APP_URL
+	// If it's a URL matching PUBLIC_LIPRA_APP_URL
 	if (
 		appUrl &&
 		(callBack === appUrl ||
@@ -50,7 +50,7 @@ const callbackURL = $derived.by(() => {
 		return callBack;
 	}
 
-	// If it's already a full URL matching PUBLIC_NOTA_URL
+	// If it's already a full URL matching PUBLIC_LIPRA_URL
 	if (
 		baseUrl &&
 		(callBack === baseUrl ||
@@ -60,7 +60,7 @@ const callbackURL = $derived.by(() => {
 		return callBack;
 	}
 
-	// Default to PUBLIC_NOTA_URL in all other cases
+	// Default to PUBLIC_LIPRA_URL in all other cases
 	return baseUrl;
 });
 
@@ -263,8 +263,8 @@ const handleSignIn = async (provider: "google" | "github" | "email") => {
 </script>
 
 <svelte:head>
-  <title>Sign In | Nota</title>
-  <meta name="description" content="Sign in or create your Nota account." />
+  <title>Sign In | Lipra</title>
+  <meta name="description" content="Sign in or create your Lipra account." />
 </svelte:head>
 
 <Particles class="fixed top-0 size-full" />
@@ -328,7 +328,7 @@ const handleSignIn = async (provider: "google" | "github" | "email") => {
                 : "opacity-0 -translate-y-3 absolute inset-0 pointer-events-none"
             )}
           >
-            <h1 class="text-2xl font-bold tracking-wide">Sign In to your Nota account</h1>
+            <h1 class="text-2xl font-bold tracking-wide">Sign In to your Lipra account</h1>
             <p class="text-sm text-muted-foreground mt-1">
               Choose your preferred sign-in method.
             </p>

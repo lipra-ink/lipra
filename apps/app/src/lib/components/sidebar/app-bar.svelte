@@ -6,7 +6,7 @@ import {
 	SidebarHeader,
 	SidebarRail,
 	Root as SidebarRoot,
-} from "@nota/ui/shadcn/sidebar/index.ts";
+} from "@lipra/ui/shadcn/sidebar/index.ts";
 import type { ComponentProps } from "svelte";
 import { ISDESKTOP, ISMACOS } from "#lib/utils.ts";
 import { AppLogoMenu } from "../custom";

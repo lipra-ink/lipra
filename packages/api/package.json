@@ -1,5 +1,5 @@
 {
-	"name": "@nota/api",
+	"name": "@lipra/api",
 	"type": "module",
 	"exports": {
 		".": {
@@ -16,10 +16,10 @@
 		"check:ci": "bunx @biomejs/biome check ."
 	},
 	"dependencies": {
-		"@nota/auth": "workspace:*",
-		"@nota/cache": "workspace:*",
-		"@nota/db": "workspace:*",
-		"@nota/env": "workspace:*",
+		"@lipra/auth": "workspace:*",
+		"@lipra/cache": "workspace:*",
+		"@lipra/db": "workspace:*",
+		"@lipra/env": "workspace:*",
 		"@orpc/client": "catalog:",
 		"@orpc/openapi": "catalog:",
 		"@orpc/server": "catalog:",
@@ -29,7 +29,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@nota/config": "workspace:*",
+		"@lipra/config": "workspace:*",
 		"hono": "catalog:",
 		"typescript": "catalog:"
 	}

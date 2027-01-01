@@ -2,8 +2,8 @@
 import Paintbrush from "@lucide/svelte/icons/paintbrush";
 import Sparkles from "@lucide/svelte/icons/sparkles";
 import User from "@lucide/svelte/icons/user";
-import * as Dialog from "@nota/ui/shadcn/dialog/index.ts";
-import * as Tabs from "@nota/ui/shadcn/tabs/index.ts";
+import * as Dialog from "@lipra/ui/shadcn/dialog/index.ts";
+import * as Tabs from "@lipra/ui/shadcn/tabs/index.ts";
 
 import Account from "./components/account.svelte";
 import AI from "./components/ai.svelte";
@@ -41,7 +41,7 @@ function handleKeydown(e: KeyboardEvent) {
     class="overflow-hidden bg-popover/75 backdrop-blur-2xl p-0 md:max-h-145 md:max-w-195 lg:max-w-210 rounded-2xl shadow-2xl border flex flex-col"
   >
     <Dialog.Title class="sr-only">Settings</Dialog.Title>
-    <Dialog.Description class="sr-only">Customize your Nota application settings.</Dialog.Description>
+    <Dialog.Description class="sr-only">Customize your Lipra application settings.</Dialog.Description>
 
     <Tabs.Root value={activeTab} class="flex h-140 w-full flex-col overflow-hidden">
       <header class="flex h-14 shrink-0 items-center justify-between px-6 pr-14 backdrop-blur-md sticky top-0">

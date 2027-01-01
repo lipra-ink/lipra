@@ -1,5 +1,5 @@
 {
-	"name": "@nota/realtime",
+	"name": "@lipra/realtime",
 	"type": "module",
 	"exports": {
 		".": {
@@ -19,14 +19,14 @@
 		"@hocuspocus/extension-logger": "^4.6.0",
 		"@hocuspocus/extension-redis": "^4.6.0",
 		"@hocuspocus/server": "^4.6.0",
-		"@nota/auth": "workspace:*",
-		"@nota/db": "workspace:*",
-		"@nota/env": "workspace:*",
+		"@lipra/auth": "workspace:*",
+		"@lipra/db": "workspace:*",
+		"@lipra/env": "workspace:*",
 		"dotenv": "catalog:",
 		"yjs": "^13.6.32"
 	},
 	"devDependencies": {
-		"@nota/config": "workspace:*",
+		"@lipra/config": "workspace:*",
 		"typescript": "catalog:"
 	}
 }

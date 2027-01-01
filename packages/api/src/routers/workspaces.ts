@@ -1,9 +1,9 @@
-import { isUserPro } from "@nota/cache/user_quota";
+import { isUserPro } from "@lipra/cache/user_quota";
 import {
 	deleteCachedUserWorkspaces,
 	getCachedUserWorkspaces,
 	setCachedUserWorkspaces,
-} from "@nota/cache/workspace";
+} from "@lipra/cache/workspace";
 import {
 	createWorkspace,
 	deleteWorkspace,
@@ -12,7 +12,7 @@ import {
 	insertWorkspaceSchema,
 	updateWorkspace,
 	updateWorkspaceSchema,
-} from "@nota/db/data/workspace";
+} from "@lipra/db/data/workspace";
 
 import { ORPCError } from "@orpc/server";
 import z from "zod";

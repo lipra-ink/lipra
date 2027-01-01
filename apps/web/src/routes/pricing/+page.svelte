@@ -2,7 +2,7 @@
 import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 import Check from "@lucide/svelte/icons/check";
 import X from "@lucide/svelte/icons/x";
-import { Button } from "@nota/ui/shadcn/button/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
 import Particles from "#components/custom/landing/particles.svelte";
 import { Pricing } from "#components/custom/landing/pricing/index.js";
 
@@ -66,20 +66,20 @@ const features = [
 </script>
 
 <svelte:head>
-  <title>Nota Pricing & Plans</title>
+  <title>Lipra Pricing & Plans</title>
   <meta
     name="description"
-    content="Compare Nota's Free and Pro plans, and learn about our flexible pay-as-you-go AI Credits."
+    content="Compare Lipra's Free and Pro plans, and learn about our flexible pay-as-you-go AI Credits."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Nota Pricing & Plans" />
+  <meta property="og:title" content="Lipra Pricing & Plans" />
   <meta
     property="og:description"
-    content="Compare Nota's Free and Pro plans, and learn about our flexible pay-as-you-go AI Credits."
+    content="Compare Lipra's Free and Pro plans, and learn about our flexible pay-as-you-go AI Credits."
   />
-  <meta property="og:site_name" content="Nota" />
+  <meta property="og:site_name" content="Lipra" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://nota.ink/pricing" />
+  <link rel="canonical" href="https://lipra.ink/pricing" />
 </svelte:head>
 
 <Particles class="fixed top-0 left-0 -z-10 h-screen w-screen bg-transparent!" />
@@ -254,7 +254,7 @@ const features = [
                   class="w-full transition-all duration-300 hover:bg-muted/80"
                   onclick={() =>
                     window.navigator.clipboard.writeText(
-                      "brew install --cask Tsuzat/tap/nota",
+                      "brew install --cask Tsuzat/tap/lipra",
                     )}
                 >
                   Copy Brew Command

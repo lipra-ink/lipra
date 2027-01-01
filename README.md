@@ -1,25 +1,25 @@
 <div align="center">
-  <img src="https://nota.ink/favicon.svg" width="120" height="120" />
-  <h1>Nota</h1>
+  <img src="https://lipra.ink/favicon.svg" width="120" height="120" />
+  <h1>Lipra</h1>
   <p><strong>Fast, Lightweight, Feature-Rich Note-Taking App</strong></p>
   
   <p>
-    <a href="https://github.com/Tsuzat/Nota/releases/latest"><img style="border-radius: 4px;" src="https://img.shields.io/github/v/release/Tsuzat/Nota?style=flat-square&logo=github" alt="Latest Release"></a>
-    <img style="border-radius: 4px;" src="https://waka-api.dev-tsuzat.workers.dev/Nota" alt="Waka API" />
+    <a href="https://github.com/lipra-ink/lipra/releases/latest"><img style="border-radius: 4px;" src="https://img.shields.io/github/v/release/lipra-ink/lipra?style=flat-square&logo=github" alt="Latest Release"></a>
+    <img style="border-radius: 4px;" src="https://waka-api.dev-tsuzat.workers.dev/Lipra" alt="Waka API" />
     <img style="border-radius: 4px;" src="https://img.shields.io/badge/built_with-Tauri_v2-blue?style=flat-square&logo=tauri" alt="Tauri v2" />
     <img style="border-radius: 4px;" src="https://img.shields.io/badge/built_with-Svelte_5-orange?style=flat-square&logo=svelte" alt="Svelte 5" />
   </p>
 
   <p>
-    <a href="https://www.nota.ink/">Website</a> • 
-    <a href="https://github.com/Tsuzat/Nota/releases">Download</a> • 
+    <a href="https://www.lipra.ink/">Website</a> • 
+    <a href="https://github.com/lipra-ink/lipra/releases">Download</a> • 
     <a href="#getting-started">Contributing</a>
   </p>
 </div>
 
 <br />
 
-![Nota Preview](https://www.nota.ink/preview/dark.jpeg)
+![Lipra Preview](https://www.lipra.ink/preview/dark.jpeg)
 
 ## ✨ Features
 
@@ -38,29 +38,29 @@
 
 ## 💡 Philosophy
 
-> **Nota is designed to be the nimble sports car of note-taking—fast, precise, and enjoyable to drive—stripping away the bloat while keeping the power where it matters.**
+> **Lipra is designed to be the nimble sports car of note-taking—fast, precise, and enjoyable to drive—stripping away the bloat while keeping the power where it matters.**
 
 I love writing and taking notes, but I struggled to find a tool that felt _just right_. Apps like Notion and Obsidian are powerful, but often feel like driving a semi-truck when all you need is a sedan—feature-rich, but heavy and sluggish due to their Electron roots. On the other hand, lightweight alternatives often lack the polish or specific UI finesse I craved.
 
-**Nota strikes a balance:**
+**Lipra strikes a balance:**
 
-- **Lightweight & Efficient**: Weighing in at roughly ~16MB post-installation on macOS, Nota respects your system's resources (CPU, Memory, Energy) far more than typical web-wrapper applications.
-- **Purposeful AI**: AI is a tool, not a subscription trap. While features like solving complex calculus problems or summarizing notes are invaluable, paying $20/month per service is unsustainable. Nota adopts a **Bring Your Own Key (BYOK)** model (or non-expiring credits), giving you first-class AI powers without the recurring costs.
+- **Lightweight & Efficient**: Weighing in at roughly ~16MB post-installation on macOS, Lipra respects your system's resources (CPU, Memory, Energy) far more than typical web-wrapper applications.
+- **Purposeful AI**: AI is a tool, not a subscription trap. While features like solving complex calculus problems or summarizing notes are invaluable, paying $20/month per service is unsustainable. Lipra adopts a **Bring Your Own Key (BYOK)** model (or non-expiring credits), giving you first-class AI powers without the recurring costs.
 
 It's built for those who want the fluid editing experience of Notion without the weight, and the simplicity of plain text with the superpowers of modern AI.
 
 ## 📥 Installation
 
-You can download the latest version of Nota from the [Releases page](https://github.com/Tsuzat/Nota/releases).
+You can download the latest version of Lipra from the [Releases page](https://github.com/lipra-ink/lipra/releases).
 
 ### macOS
 
 #### Homebrew (Recommended)
 
-Just open your terminal and run the following command to install Nota using Homebrew:
+Just open your terminal and run the following command to install Lipra using Homebrew:
 
 ```sh
-brew install --cask Tsuzat/tap/nota
+brew install --cask Tsuzat/tap/lipra
 ```
 
 #### Manual Download
@@ -72,24 +72,24 @@ brew install --cask Tsuzat/tap/nota
 > **Note:** This warning is a security feature to alert users that the app is not from a verified developer or application is damaged. In that case run the following command to remove the quarantine check from the app.
 >
 > ```sh
-> xattr -r -d com.apple.quarantine /Applications/Nota.app
+> xattr -r -d com.apple.quarantine /Applications/Lipra.app
 > ```
 
 1. Download the `.dmg` file.
-2. Open the `.dmg` and drag **Nota** to your **Applications** folder.
-3. Open **Nota** from the Applications folder.
-4. If you see a warning saying _"Nota" can't be opened because it is from an unidentified developer_:
+2. Open the `.dmg` and drag **Lipra** to your **Applications** folder.
+3. Open **Lipra** from the Applications folder.
+4. If you see a warning saying _"Lipra" can't be opened because it is from an unidentified developer_:
    - Click **OK**.
    - Go to **System Settings** > **Privacy & Security**.
    - Scroll down to the **Security** section.
-   - You should see a message about "Nota" being blocked. Click **Open Anyway**.
+   - You should see a message about "Lipra" being blocked. Click **Open Anyway**.
    - Enter your password if prompted.
 
 **Tip:** You can also right-click (or Control-click) the app icon and select **Open**, then click **Open** in the dialog box to bypass the check.
 
 ## 🛠️ Tech Stack
 
-Nota is built as a monorepo using **Bun Workspaces**.
+Lipra is built as a monorepo using **Bun Workspaces**.
 
 - **Frontend**: [Svelte 5](https://svelte.dev/), [SvelteKit](https://kit.svelte.dev/), [TailwindCSS](https://tailwindcss.com/), [Shadcn Svelte](https://www.shadcn-svelte.com/)
 - **Desktop**: [Tauri v2](https://tauri.app/) (Rust)
@@ -123,8 +123,8 @@ Nota is built as a monorepo using **Bun Workspaces**.
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/Tsuzat/Nota.git
-   cd Nota
+   git clone https://github.com/lipra-ink/lipra.git
+   cd lipra
    ```
 
 2. **Install dependencies**

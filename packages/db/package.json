@@ -1,5 +1,5 @@
 {
-	"name": "@nota/db",
+	"name": "@lipra/db",
 	"type": "module",
 	"exports": {
 		".": {
@@ -20,7 +20,7 @@
 		"check:ci": "bunx @biomejs/biome check ."
 	},
 	"dependencies": {
-		"@nota/env": "workspace:*",
+		"@lipra/env": "workspace:*",
 		"dotenv": "catalog:",
 		"drizzle-orm": "^1.0.0-rc.4",
 		"nanoid": "catalog:",
@@ -28,7 +28,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@nota/config": "workspace:*",
+		"@lipra/config": "workspace:*",
 		"@types/pg": "^8.20.0",
 		"drizzle-kit": "^1.0.0-rc.4",
 		"typescript": "catalog:"

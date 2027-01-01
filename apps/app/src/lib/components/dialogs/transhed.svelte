@@ -15,14 +15,14 @@ export const openTrash = () => {
     DialogFooter,
     DialogClose,
     DialogTitle,
-  } from "@nota/ui/shadcn/dialog/index.ts";
-  import { Button, buttonVariants } from "@nota/ui/shadcn/button/index.ts";
+  } from "@lipra/ui/shadcn/dialog/index.ts";
+  import { Button, buttonVariants } from "@lipra/ui/shadcn/button/index.ts";
   import { getNotesContext } from "#lib/data/notes.svelte.ts";
   import type { NoteMeta } from "#lib/data/types.ts";
-  import { openDeleteConfirmation } from "@nota/ui/custom/dialogs/confirm-delete.svelte";
+  import { openDeleteConfirmation } from "@lipra/ui/custom/dialogs/confirm-delete.svelte";
   import Trash2 from "@lucide/svelte/icons/trash-2";
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
-  import { IconsRenderer } from "@nota/ui/icons/index.js";
+  import { IconsRenderer } from "@lipra/ui/icons/index.js";
 
   const notesCtx = getNotesContext();
   const trashedNotes = $derived(notesCtx.list.filter((note) => note.trashedAt));

@@ -1,4 +1,4 @@
-import { env } from "@nota/env/server";
+import { env } from "@lipra/env/server";
 import { Resend } from "resend";
 
 export * from "./templates";

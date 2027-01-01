@@ -18,9 +18,9 @@ class GlobalSettings {
 	#themeColor = $state(localStorage.getItem("themeColor") || "default");
 	#aiProvider = $state(localStorage.getItem("ai_provider") || "gpt-5.6-luna");
 	#useOwnKeys = $state(getLocalStorageValue("useOwnKeys", false));
-	#aiMode = $state<"nota" | "apple" | "byok">(
-		(localStorage.getItem("ai_mode") as "nota" | "apple" | "byok") ||
-			(getLocalStorageValue("useOwnKeys", false) ? "byok" : "nota"),
+	#aiMode = $state<"lipra" | "apple" | "byok">(
+		(localStorage.getItem("ai_mode") as "lipra" | "apple" | "byok") ||
+			(getLocalStorageValue("useOwnKeys", false) ? "byok" : "lipra"),
 	);
 
 	constructor(open = false) {
@@ -32,10 +32,10 @@ class GlobalSettings {
 	set open(value) {
 		this.#open = value;
 	}
-	get aiMode(): "nota" | "apple" | "byok" {
+	get aiMode(): "lipra" | "apple" | "byok" {
 		return this.#aiMode;
 	}
-	set aiMode(value: "nota" | "apple" | "byok") {
+	set aiMode(value: "lipra" | "apple" | "byok") {
 		this.#aiMode = value;
 		localStorage.setItem("ai_mode", value);
 		this.#useOwnKeys = value === "byok";
@@ -58,8 +58,8 @@ class GlobalSettings {
 			this.#aiMode = "byok";
 			localStorage.setItem("ai_mode", "byok");
 		} else if (!value && this.#aiMode === "byok") {
-			this.#aiMode = "nota";
-			localStorage.setItem("ai_mode", "nota");
+			this.#aiMode = "lipra";
+			localStorage.setItem("ai_mode", "lipra");
 		}
 	}
 	get useToolBar() {

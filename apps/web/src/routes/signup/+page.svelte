@@ -2,21 +2,21 @@
 import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 import ChevronLeft from "@lucide/svelte/icons/chevron-left";
 import Mail from "@lucide/svelte/icons/mail";
-import { toast } from "@nota/ui";
-import { BarSpinner, Github, Google } from "@nota/ui/icons/index.js";
-import { Badge } from "@nota/ui/shadcn/badge/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import { Input } from "@nota/ui/shadcn/input/index.js";
-import { Label } from "@nota/ui/shadcn/label/index.js";
-import { cn } from "@nota/ui/utils";
+import { toast } from "@lipra/ui";
+import { BarSpinner, Github, Google } from "@lipra/ui/icons/index.js";
+import { Badge } from "@lipra/ui/shadcn/badge/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import { Input } from "@lipra/ui/shadcn/input/index.js";
+import { Label } from "@lipra/ui/shadcn/label/index.js";
+import { cn } from "@lipra/ui/utils";
 import { onMount } from "svelte";
 import { Turnstile } from "svelte-turnstile";
 import { AppLogo, TiltCard } from "#components/custom/index.js";
 import Particles from "#components/custom/landing/particles.svelte";
 import { authClient } from "#lib/auth-client.js";
 import {
-	PUBLIC_NOTA_APP_URL,
-	PUBLIC_NOTA_URL,
+	PUBLIC_LIPRA_APP_URL,
+	PUBLIC_LIPRA_URL,
 	PUBLIC_TURNSILE_SITE_KEY,
 } from "$app/env/public";
 import { resolve } from "$app/paths";
@@ -26,8 +26,8 @@ const sessionQuery = authClient.useSession();
 
 const callbackURL = $derived.by(() => {
 	const callBack = page.url.searchParams.get("redirectTo");
-	const baseUrl = (PUBLIC_NOTA_URL || page.url.origin).replace(/\/+$/, "");
-	const appUrl = (PUBLIC_NOTA_APP_URL || "").replace(/\/+$/, "");
+	const baseUrl = (PUBLIC_LIPRA_URL || page.url.origin).replace(/\/+$/, "");
+	const appUrl = (PUBLIC_LIPRA_APP_URL || "").replace(/\/+$/, "");
 
 	if (!callBack) {
 		return baseUrl;
@@ -127,7 +127,7 @@ const handleSignUp = async (provider: "google" | "github" | "email") => {
 				email,
 				password,
 				name,
-				callbackURL: PUBLIC_NOTA_URL,
+				callbackURL: PUBLIC_LIPRA_URL,
 				fetchOptions: {
 					headers: {
 						"x-captcha-response": captchaToken,
@@ -187,8 +187,8 @@ const handleSignUp = async (provider: "google" | "github" | "email") => {
 </script>
 
 <svelte:head>
-  <title>Sign Up | Nota</title>
-  <meta name="description" content="Create your Nota account." />
+  <title>Sign Up | Lipra</title>
+  <meta name="description" content="Create your Lipra account." />
 </svelte:head>
 
 <Particles class="fixed top-0 size-full" />
@@ -254,7 +254,7 @@ const handleSignUp = async (provider: "google" | "github" | "email") => {
           >
             <h1 class="text-2xl font-bold tracking-wide">Create an Account</h1>
             <p class="text-sm text-muted-foreground mt-1">
-              Sign up to get started with Nota.
+              Sign up to get started with Lipra.
             </p>
           </div>
 

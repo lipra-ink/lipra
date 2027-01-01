@@ -1,5 +1,5 @@
 {
-	"name": "@nota/email",
+	"name": "@lipra/email",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -7,11 +7,11 @@
 		".": "./src/index.ts"
 	},
 	"dependencies": {
-		"@nota/env": "workspace:*",
+		"@lipra/env": "workspace:*",
 		"resend": "^6.22.1"
 	},
 	"devDependencies": {
-		"@nota/config": "workspace:*",
+		"@lipra/config": "workspace:*",
 		"@types/bun": "catalog:",
 		"typescript": "catalog:"
 	},

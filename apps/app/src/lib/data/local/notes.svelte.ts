@@ -1,4 +1,4 @@
-import { mayCreateSnapshot } from "@nota/db-local/data/note_snapshot";
+import { mayCreateSnapshot } from "@lipra/db-local/data/note_snapshot";
 import {
 	createNotes,
 	deleteNotes,
@@ -9,13 +9,13 @@ import {
 	moveNotes,
 	saveNotesContent,
 	updateNotesMeta,
-} from "@nota/db-local/data/notes";
+} from "@lipra/db-local/data/notes";
 import type {
 	InsertLocalNote,
 	LocalNoteMeta,
 	UpdateLocalNote,
-} from "@nota/db-local/types";
-import type { Content } from "@nota/ui/edra/tiptap/index.js";
+} from "@lipra/db-local/types";
+import type { Content } from "@lipra/ui/edra/tiptap/index.js";
 import { invoke } from "@tauri-apps/api/core";
 import type { MoveUpdate } from "../move-notes";
 import type { ILocalNotes } from "../types";

@@ -1,5 +1,5 @@
 {
-	"name": "@nota/db-local",
+	"name": "@lipra/db-local",
 	"type": "module",
 	"exports": {
 		".": {
@@ -24,7 +24,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@nota/config": "workspace:*",
+		"@lipra/config": "workspace:*",
 		"drizzle-kit": "^0.31.10",
 		"typescript": "catalog:",
 		"nanoid": "catalog:"

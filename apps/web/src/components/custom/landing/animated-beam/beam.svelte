@@ -1,5 +1,5 @@
 <script lang="ts">
-import { cn } from "@nota/ui/utils";
+import { cn } from "@lipra/ui/utils";
 import { motion } from "motion-sv";
 import type { AnimatedBeamProps } from "./types";
 import { useGradientCoordinates } from "./use-gradient-coordinates.svelte";

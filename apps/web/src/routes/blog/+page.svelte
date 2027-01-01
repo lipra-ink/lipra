@@ -1,9 +1,9 @@
 <script lang="ts">
 import ArrowRight from "@lucide/svelte/icons/arrow-right";
 import Clock from "@lucide/svelte/icons/clock";
-import { Badge } from "@nota/ui/shadcn/badge/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import * as Card from "@nota/ui/shadcn/card/index.js";
+import { Badge } from "@lipra/ui/shadcn/badge/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import * as Card from "@lipra/ui/shadcn/card/index.js";
 import { resolve } from "$app/paths";
 
 interface BlogPost {
@@ -16,9 +16,9 @@ interface BlogPost {
 }
 
 const featuredArticle: BlogPost = {
-	slug: resolve("/blog/nota-vs-notion-vs-obsidian"),
+	slug: resolve("/blog/lipra-vs-notion-vs-obsidian"),
 	title:
-		"Nota vs. Notion vs. Obsidian vs. Evernote: The 2026 Note-Taking Showdown",
+		"Lipra vs. Notion vs. Obsidian vs. Evernote: The 2026 Note-Taking Showdown",
 	excerpt:
 		"An architectural and workflow comparison exploring why modern thinkers and developers are switching to a lightweight, local-first engine with native Rust performance, free on-device Apple Intelligence, and at-cost BYOK AI.",
 	category: "Comparison",
@@ -28,18 +28,18 @@ const featuredArticle: BlogPost = {
 
 const articles: BlogPost[] = [
 	{
-		slug: resolve("/blog/nota-feature-showcase"),
+		slug: resolve("/blog/lipra-feature-showcase"),
 		title:
-			"The Nota Feature Guide: Rich Editor, Mermaid Diagrams, LaTeX & Sovereign AI",
+			"The Lipra Feature Guide: Rich Editor, Mermaid Diagrams, LaTeX & Sovereign AI",
 		excerpt:
-			"A walkthrough of Nota's native writing capabilities: slash commands, KaTeX math, vector diagramming, free on-device Apple Intelligence, and zero-tax BYOK AI.",
+			"A walkthrough of Lipra's native writing capabilities: slash commands, KaTeX math, vector diagramming, free on-device Apple Intelligence, and zero-tax BYOK AI.",
 		category: "Product",
 		readTime: "8 min read",
 		date: "August 2, 2026",
 	},
 	{
 		slug: resolve("/blog/rust-and-tauri-vs-electron"),
-		title: "Why We Built Nota with Rust and Tauri Instead of Electron",
+		title: "Why We Built Lipra with Rust and Tauri Instead of Electron",
 		excerpt:
 			"How native webviews, Rust-powered storage, and direct macOS Foundation Models access reduced memory usage by 80% and enabled free on-device AI.",
 		category: "Engineering",
@@ -57,9 +57,9 @@ const articles: BlogPost[] = [
 	},
 	{
 		slug: resolve("/blog/local-first-hybrid-engine"),
-		title: "Local-First Without the Complexity: Inside Nota's Hybrid Engine",
+		title: "Local-First Without the Complexity: Inside Lipra's Hybrid Engine",
 		excerpt:
-			"How Nota reconciles device-local SQLite storage with seamless real-time cloud collaboration and private, free on-device Apple Intelligence.",
+			"How Lipra reconciles device-local SQLite storage with seamless real-time cloud collaboration and private, free on-device Apple Intelligence.",
 		category: "Architecture",
 		readTime: "7 min read",
 		date: "July 2, 2026",
@@ -84,17 +84,17 @@ const displayedArticles = $derived(
 </script>
 
 <svelte:head>
-  <title>Blog & Insights | Nota</title>
+  <title>Blog & Insights | Lipra</title>
   <meta
     name="description"
-    content="Engineering deep dives, architecture notes, and product updates from the Nota team—covering local-first design, on-device AI, and modern note-taking workflows."
+    content="Engineering deep dives, architecture notes, and product updates from the Lipra team—covering local-first design, on-device AI, and modern note-taking workflows."
   />
 </svelte:head>
 
 <!-- Header -->
 <div class="mb-10 space-y-2 text-left">
   <h1 class="text-3xl font-bold tracking-tight sm:text-4xl text-foreground">
-    Nota Blog
+    Lipra Blog
   </h1>
   <p class="text-base text-muted-foreground max-w-2xl">
     Engineering deep dives, product updates, and articles on local-first architecture, on-device AI, and modern note-taking workflows.

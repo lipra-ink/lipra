@@ -2,9 +2,9 @@
 import Check from "@lucide/svelte/icons/check";
 import ChevronUpDown from "@lucide/svelte/icons/chevrons-up-down";
 import CirclePlus from "@lucide/svelte/icons/circle-plus";
-import { toast } from "@nota/ui";
-import { IconsRenderer } from "@nota/ui/icons/index.js";
-import { buttonVariants } from "@nota/ui/shadcn/button/index.js";
+import { toast } from "@lipra/ui";
+import { IconsRenderer } from "@lipra/ui/icons/index.js";
+import { buttonVariants } from "@lipra/ui/shadcn/button/index.js";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -12,9 +12,9 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@nota/ui/shadcn/dropdown-menu/index.ts";
-import { SidebarMenuButton } from "@nota/ui/shadcn/sidebar/index.ts";
-import { cn } from "@nota/ui/utils";
+} from "@lipra/ui/shadcn/dropdown-menu/index.ts";
+import { SidebarMenuButton } from "@lipra/ui/shadcn/sidebar/index.ts";
+import { cn } from "@lipra/ui/utils";
 import type { Workspace } from "#lib/data/types.ts";
 import { getWorkspaceContext } from "#lib/data/workspace.svelte.ts";
 import { ISDESKTOP } from "#lib/utils.ts";

@@ -1,4 +1,4 @@
-import { getFullHTML, getHTMLBody } from "@nota/ui";
+import { getFullHTML, getHTMLBody } from "@lipra/ui";
 import { fetch as fetchTauri } from "@tauri-apps/plugin-http";
 import { PUBLIC_SERVER_URL } from "$app/env/public";
 import { secureStorage } from "../platform/securestorage";

@@ -11,11 +11,11 @@ export const openNoteRename = (target: NoteMeta) => {
 </script>
 
 <script lang="ts">
-import { SimpleToolTip, toast } from "@nota/ui";
-import { BarSpinner } from "@nota/ui/icons/index.js";
-import IconPicker from "@nota/ui/icons/icon-picker.svelte";
-import IconsRenderer from "@nota/ui/icons/icons-renderer.svelte";
-import { Button, buttonVariants } from "@nota/ui/shadcn/button/index.ts";
+import { SimpleToolTip, toast } from "@lipra/ui";
+import { BarSpinner } from "@lipra/ui/icons/index.js";
+import IconPicker from "@lipra/ui/icons/icon-picker.svelte";
+import IconsRenderer from "@lipra/ui/icons/icons-renderer.svelte";
+import { Button, buttonVariants } from "@lipra/ui/shadcn/button/index.ts";
 import {
 	Dialog,
 	DialogContent,
@@ -24,8 +24,8 @@ import {
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
-} from "@nota/ui/shadcn/dialog/index.ts";
-import { Input } from "@nota/ui/shadcn/input/index.js";
+} from "@lipra/ui/shadcn/dialog/index.ts";
+import { Input } from "@lipra/ui/shadcn/input/index.js";
 import { getNotesContext } from "#lib/data/notes.svelte.ts";
 
 const notesCtx = getNotesContext();

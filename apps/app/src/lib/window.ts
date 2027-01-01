@@ -1,4 +1,4 @@
-import { mode } from "@nota/ui";
+import { mode } from "@lipra/ui";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { ISDESKTOP } from "./utils";
 

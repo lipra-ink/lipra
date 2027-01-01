@@ -1,5 +1,5 @@
-import { createAsset } from "@nota/db-local/data/assets";
-import { toast } from "@nota/ui";
+import { createAsset } from "@lipra/db-local/data/assets";
+import { toast } from "@lipra/ui";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { appDataDir, resolve } from "@tauri-apps/api/path";
 import { open } from "@tauri-apps/plugin-dialog";

@@ -1,5 +1,5 @@
 {
-	"name": "@nota/web",
+	"name": "@lipra/web",
 	"version": "1.0.1",
 	"private": true,
 	"type": "module",
@@ -18,9 +18,9 @@
 	"dependencies": {
 		"@better-auth/passkey": "catalog:",
 		"@lucide/svelte": "catalog:",
-		"@nota/api": "workspace:*",
-		"@nota/env": "workspace:*",
-		"@nota/ui": "workspace:*",
+		"@lipra/api": "workspace:*",
+		"@lipra/env": "workspace:*",
+		"@lipra/ui": "workspace:*",
 		"@number-flow/svelte": "^0.4.2",
 		"@orpc/client": "catalog:",
 		"@orpc/server": "catalog:",
@@ -39,7 +39,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"@nota/config": "workspace:*",
+		"@lipra/config": "workspace:*",
 		"@sveltejs/adapter-cloudflare": "8.0.0-next.7",
 		"@sveltejs/kit": "catalog:",
 		"@sveltejs/vite-plugin-svelte": "catalog:",

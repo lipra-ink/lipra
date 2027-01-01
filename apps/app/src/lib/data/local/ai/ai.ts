@@ -5,8 +5,8 @@ import {
 	LATEST_MODELS,
 	type PredefinedProviderName,
 	type SelectableModel,
-} from "@nota/ai";
-import { mode } from "@nota/ui";
+} from "@lipra/ai";
+import { mode } from "@lipra/ui";
 import { fetch as fetchTauri } from "@tauri-apps/plugin-http";
 import { streamAppleIntelligence } from "#lib/platform/apple-intelligence.ts";
 import { secureStorage } from "#lib/platform/securestorage.ts";
@@ -61,16 +61,16 @@ const PROVIDERS = Object.keys(LATEST_MODELS) as PredefinedProviderName[];
  *
  * When `useOwnKeys` is enabled, only models whose provider has a stored API
  * key (plus any custom endpoints) are returned. Otherwise all predefined
- * models are returned (for future Nota-Server-based inference).
+ * models are returned (for future Lipra-Server-based inference).
  * When `aiMode === "apple"`, Apple Intelligence Foundation models are returned.
  * When `aiMode === "byok"`, only models whose provider has a stored API
  * key and is enabled via user checkboxes (plus custom endpoints) are returned.
- * Otherwise all predefined models are returned for Nota-Server inference.
+ * Otherwise all predefined models are returned for Lipra-Server inference.
  */
 export async function getUserModels(): Promise<SelectableModel[]> {
 	const aiMode =
 		localStorage.getItem("ai_mode") ||
-		(localStorage.getItem("useOwnKeys") === "true" ? "byok" : "nota");
+		(localStorage.getItem("useOwnKeys") === "true" ? "byok" : "lipra");
 	const models: SelectableModel[] = [];
 
 	if (aiMode === "apple" && ISDESKTOP) {
@@ -147,7 +147,7 @@ export async function getUserModels(): Promise<SelectableModel[]> {
 			});
 		}
 	} else {
-		// Nota-Server mode — show all predefined models
+		// Lipra-Server mode — show all predefined models
 		for (const provider of PROVIDERS) {
 			const { icon, models: providerModels } = LATEST_MODELS[provider];
 			for (const [id, pricing] of Object.entries(providerModels)) {
@@ -206,9 +206,9 @@ async function resolveProviderConfig(
 }
 
 /**
- * Helper to fetch from Nota Server via SSE
+ * Helper to fetch from Lipra Server via SSE
  */
-async function fetchNotaServerAI(
+async function fetchLipraServerAI(
 	prompt: string,
 	noteId: string | undefined,
 	onChunk: (chunk: string) => void,
@@ -314,7 +314,7 @@ export async function callAI(
 	try {
 		const aiMode =
 			localStorage.getItem("ai_mode") ||
-			(localStorage.getItem("useOwnKeys") === "true" ? "byok" : "nota");
+			(localStorage.getItem("useOwnKeys") === "true" ? "byok" : "lipra");
 		const selectedModelId =
 			localStorage.getItem("ai_provider") || "gpt-5.6-luna";
 
@@ -343,8 +343,8 @@ export async function callAI(
 				onChunk(chunk);
 			}
 		} else {
-			// Web or (Desktop in Nota Server mode)
-			await fetchNotaServerAI(prompt, noteId, onChunk, onError);
+			// Web or (Desktop in Lipra Server mode)
+			await fetchLipraServerAI(prompt, noteId, onChunk, onError);
 		}
 	} catch (e: unknown) {
 		console.error(e);

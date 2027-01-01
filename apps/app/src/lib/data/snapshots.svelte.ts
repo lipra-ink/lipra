@@ -3,9 +3,9 @@ import {
 	deleteSnapshot as deleteLocalSnapshotDb,
 	getSnapshotContent as getLocalSnapshotContentDb,
 	getWorkspaceSnapshots as getLocalWorkspaceSnapshotsDb,
-} from "@nota/db-local/data/note_snapshot";
-import { getNotesContent, saveNotesContent } from "@nota/db-local/data/notes";
-import type { Content } from "@nota/ui/edra/tiptap/index.js";
+} from "@lipra/db-local/data/note_snapshot";
+import { getNotesContent, saveNotesContent } from "@lipra/db-local/data/notes";
+import type { Content } from "@lipra/ui/edra/tiptap/index.js";
 import { invoke } from "@tauri-apps/api/core";
 import { SvelteDate } from "svelte/reactivity";
 import { client, orpc, queryClient } from "#lib/orpc.ts";

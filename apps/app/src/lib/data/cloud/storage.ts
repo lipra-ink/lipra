@@ -1,4 +1,4 @@
-import { toast } from "@nota/ui";
+import { toast } from "@lipra/ui";
 import { open } from "@tauri-apps/plugin-dialog";
 import { readFile, stat } from "@tauri-apps/plugin-fs";
 import { fetch as fetchTauri } from "@tauri-apps/plugin-http";

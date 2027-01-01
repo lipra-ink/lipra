@@ -18,11 +18,11 @@ import Cloud from "@lucide/svelte/icons/cloud";
 import CornerUpLeft from "@lucide/svelte/icons/corner-up-left";
 import HardDrive from "@lucide/svelte/icons/hard-drive";
 import Search from "@lucide/svelte/icons/search";
-import { toast } from "@nota/ui";
-import { BarSpinner, IconsRenderer } from "@nota/ui/icons/index.js";
-import { Badge } from "@nota/ui/shadcn/badge/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import * as Card from "@nota/ui/shadcn/card/index.js";
+import { toast } from "@lipra/ui";
+import { BarSpinner, IconsRenderer } from "@lipra/ui/icons/index.js";
+import { Badge } from "@lipra/ui/shadcn/badge/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import * as Card from "@lipra/ui/shadcn/card/index.js";
 import {
 	Dialog,
 	DialogContent,
@@ -31,10 +31,10 @@ import {
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
-} from "@nota/ui/shadcn/dialog/index.js";
-import { Input } from "@nota/ui/shadcn/input/index.js";
-import { cn } from "@nota/ui/utils";
-import { fetchNotesByWorkspace } from "@nota/db-local/data/notes";
+} from "@lipra/ui/shadcn/dialog/index.js";
+import { Input } from "@lipra/ui/shadcn/input/index.js";
+import { cn } from "@lipra/ui/utils";
+import { fetchNotesByWorkspace } from "@lipra/db-local/data/notes";
 import { SvelteSet } from "svelte/reactivity";
 import { fly, slide } from "svelte/transition";
 import { orpc, queryClient } from "#lib/orpc.js";

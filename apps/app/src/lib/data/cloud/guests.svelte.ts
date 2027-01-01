@@ -1,6 +1,6 @@
-import type { NoteGuestUser, NoteOwnerUser } from "@nota/db/data/guests";
-import type { GuestRole } from "@nota/db/types";
-import { toast } from "@nota/ui";
+import type { NoteGuestUser, NoteOwnerUser } from "@lipra/db/data/guests";
+import type { GuestRole } from "@lipra/db/types";
+import { toast } from "@lipra/ui";
 import { isSignedIn } from "#lib/auth-session.svelte.ts";
 import { client } from "#lib/orpc.ts";
 

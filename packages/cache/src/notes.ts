@@ -1,7 +1,7 @@
 /// This file holds all the cache utilities for notes
 
-import type { NoteMeta } from "@nota/db/data/notes";
-import { getWorkspaceOwnerId } from "@nota/db/data/workspace";
+import type { NoteMeta } from "@lipra/db/data/notes";
+import { getWorkspaceOwnerId } from "@lipra/db/data/workspace";
 import { cache } from ".";
 
 const WORKSPACE_NOTES_CACHE_PREFIX = "workspace_notes";

@@ -1,6 +1,6 @@
 /// This file holds all cache utilities for note guests
 
-import type { NoteGuestsResponse } from "@nota/db/data/guests";
+import type { NoteGuestsResponse } from "@lipra/db/data/guests";
 import { cache } from ".";
 
 const NOTE_GUESTS_CACHE_PREFIX = "note_guests";

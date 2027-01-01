@@ -12,22 +12,22 @@ export const openCreateNotes = (pNoteId?: string) => {
   import AlertCircle from "@lucide/svelte/icons/alert-circle";
   import Sparkles from "@lucide/svelte/icons/sparkles";
   import Star from "@lucide/svelte/icons/star";
-  import { SimpleToolTip, toast } from "@nota/ui";
-  import { BarSpinner, IconPicker, IconsRenderer } from "@nota/ui/icons/index.js";
-  import { Button, buttonVariants } from "@nota/ui/shadcn/button/index.ts";
+  import { SimpleToolTip, toast } from "@lipra/ui";
+  import { BarSpinner, IconPicker, IconsRenderer } from "@lipra/ui/icons/index.js";
+  import { Button, buttonVariants } from "@lipra/ui/shadcn/button/index.ts";
   import {
     Dialog,
     DialogContent,
     DialogFooter,
-  } from "@nota/ui/shadcn/dialog/index.ts";
-  import { cn } from "@nota/ui/utils";
+  } from "@lipra/ui/shadcn/dialog/index.ts";
+  import { cn } from "@lipra/ui/utils";
   import { openUrl } from "@tauri-apps/plugin-opener";
   import { slide } from "svelte/transition";
   import { getUserQuota, isSignedIn } from "#lib/auth-session.svelte.ts";
   import { getNotesContext } from "#lib/data/notes.svelte.ts";
   import { getWorkspaceContext } from "#lib/data/workspace.svelte.ts";
   import { ISDESKTOP } from "#lib/utils.ts";
-  import { PUBLIC_NOTA_URL } from "$app/env/public";
+  import { PUBLIC_LIPRA_URL } from "$app/env/public";
 
   let title = $state("");
   let description = $state("");
@@ -157,7 +157,7 @@ export const openCreateNotes = (pNoteId?: string) => {
               size="xs"
               variant="outline"
               class="mt-1 gap-1 border-amber-500/40 text-amber-600 hover:bg-amber-500/15 dark:text-amber-400 font-medium"
-              onclick={() => openUrl(`${PUBLIC_NOTA_URL}#pricing`)}
+              onclick={() => openUrl(`${PUBLIC_LIPRA_URL}#pricing`)}
             >
               <Sparkles class="size-3 text-amber-500" />
               <span>Upgrade to Pro</span>

@@ -1,17 +1,17 @@
-import { deleteCachedNoteGuests } from "@nota/cache/guests";
-import { deleteCachedCollabNotes } from "@nota/cache/notes";
+import { deleteCachedNoteGuests } from "@lipra/cache/guests";
+import { deleteCachedCollabNotes } from "@lipra/cache/notes";
 import {
 	getCachedNoteUserPermission,
 	invalidateNoteUserPermission,
 	setCachedNoteUserPermission,
-} from "@nota/cache/permissions";
+} from "@lipra/cache/permissions";
 import {
 	addNoteGuest,
 	getNoteGuests,
 	removeNoteGuest,
 	updateNoteGuest,
-} from "@nota/db/data/guests";
-import { getNoteUserPermission } from "@nota/db/data/permissions";
+} from "@lipra/db/data/guests";
+import { getNoteUserPermission } from "@lipra/db/data/permissions";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 import { protectedProcedure } from "../index";

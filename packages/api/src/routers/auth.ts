@@ -1,4 +1,4 @@
-import { auth } from "@nota/auth";
+import { auth } from "@lipra/auth";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 import { protectedProcedure } from "../index";

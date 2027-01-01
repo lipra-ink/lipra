@@ -31,16 +31,16 @@ class SecureStorage {
 						"get_or_create_stronghold_password",
 					);
 					const localDataDir = await appLocalDataDir();
-					const path = await join(localDataDir, "nota.stronghold");
+					const path = await join(localDataDir, "lipra.stronghold");
 					this.stronghold = await Stronghold.load(path, password);
 
 					// Load or create the client and get the store
 					let client: Client;
 					try {
-						client = await this.stronghold.loadClient("nota_client");
+						client = await this.stronghold.loadClient("lipra_client");
 					} catch (e) {
 						console.error(e);
-						client = await this.stronghold.createClient("nota_client");
+						client = await this.stronghold.createClient("lipra_client");
 					}
 					this.store = client.getStore();
 

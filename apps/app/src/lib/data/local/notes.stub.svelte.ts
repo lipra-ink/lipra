@@ -1,4 +1,4 @@
-import type { LocalNoteMeta } from "@nota/db-local/types";
+import type { LocalNoteMeta } from "@lipra/db-local/types";
 import type { ILocalNotes } from "../types";
 
 export class LocalNotes implements ILocalNotes {

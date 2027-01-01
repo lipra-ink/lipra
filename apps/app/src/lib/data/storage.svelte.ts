@@ -1,8 +1,8 @@
 import {
 	deleteAsset as deleteLocalAssetDb,
 	getLocalAssets as getLocalAssetsDb,
-} from "@nota/db-local/data/assets";
-import { getWorkspaceSnapshots as getLocalWorkspaceSnapshotsDb } from "@nota/db-local/data/note_snapshot";
+} from "@lipra/db-local/data/assets";
+import { getWorkspaceSnapshots as getLocalWorkspaceSnapshotsDb } from "@lipra/db-local/data/note_snapshot";
 import { SvelteDate } from "svelte/reactivity";
 import { client, orpc, queryClient } from "#lib/orpc.ts";
 import { ISDESKTOP } from "#lib/utils.ts";

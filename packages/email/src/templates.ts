@@ -1,4 +1,4 @@
-const baseUrl = "https://www.nota.ink";
+const baseUrl = "https://www.lipra.ink";
 const logoUrl = `${baseUrl}/favicon.svg`;
 
 const baseTemplate = (content: string) => `
@@ -60,10 +60,10 @@ const baseTemplate = (content: string) => `
 </head>
 <body>
   <div class="container">
-    <img src="${logoUrl}" alt="Nota" class="logo" />
+    <img src="${logoUrl}" alt="Lipra" class="logo" />
     ${content}
     <div class="footer">
-      &copy; ${new Date().getFullYear()} Nota. All rights reserved.<br />
+      &copy; ${new Date().getFullYear()} Lipra. All rights reserved.<br />
       If you did not request this email, you can safely ignore it.
     </div>
   </div>
@@ -74,7 +74,7 @@ const baseTemplate = (content: string) => `
 export const getSignupVerificationTemplate = (url: string) =>
 	baseTemplate(`
   <h1>Verify your email address</h1>
-  <p>Welcome to Nota! Please click the button below to verify your email address and complete your registration.</p>
+  <p>Welcome to Lipra! Please click the button below to verify your email address and complete your registration.</p>
   <a href="${url}" class="button">Verify Email</a>
   <p>If the button doesn't work, you can copy and paste this link into your browser:</p>
   <p style="word-break: break-all; font-size: 13px; color: #71717a;"><a href="${url}" style="color: #09090b;">${url}</a></p>
@@ -83,8 +83,8 @@ export const getSignupVerificationTemplate = (url: string) =>
 export const getExistingUserSignupTemplate = () =>
 	baseTemplate(`
   <h1>Sign-up attempt with your email</h1>
-  <p>We noticed someone tried to create a new Nota account using this email address. Since you already have an account, you can just sign in.</p>
-  <a href="${baseUrl}/signin" class="button">Sign In to Nota</a>
+  <p>We noticed someone tried to create a new Lipra account using this email address. Since you already have an account, you can just sign in.</p>
+  <a href="${baseUrl}/signin" class="button">Sign In to Lipra</a>
 `);
 
 export const getPasswordResetTemplate = (url: string) =>

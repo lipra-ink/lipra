@@ -1,4 +1,4 @@
-import { toggleMode } from "@nota/ui";
+import { toggleMode } from "@lipra/ui";
 import {
 	Menu,
 	MenuItem,
@@ -22,19 +22,19 @@ import { setCorrectWindowMode } from "./window";
 export async function setupAppMenu() {
 	const sep = async () => PredefinedMenuItem.new({ item: "Separator" });
 
-	// ─── Nota (App) Menu ───────────────────────────────────────
+	// ─── Lipra (App) Menu ───────────────────────────────────────
 	const services = await PredefinedMenuItem.new({ item: "Services" });
-	const hideNota = await PredefinedMenuItem.new({ item: "Hide" });
+	const hideLipra = await PredefinedMenuItem.new({ item: "Hide" });
 	const hideOthers = await PredefinedMenuItem.new({ item: "HideOthers" });
 	const showAll = await PredefinedMenuItem.new({ item: "ShowAll" });
-	const quitNota = await PredefinedMenuItem.new({
+	const quitLipra = await PredefinedMenuItem.new({
 		item: "Quit",
-		text: "Quit Nota",
+		text: "Quit Lipra",
 	});
 
-	const aboutNota = await MenuItem.new({
+	const aboutLipra = await MenuItem.new({
 		id: "app-about",
-		text: "About Nota",
+		text: "About Lipra",
 		enabled: true,
 		action: () => openAbout(),
 	});
@@ -54,19 +54,19 @@ export async function setupAppMenu() {
 		},
 	});
 
-	const notaSubmenu = await Submenu.new({
-		text: "Nota",
+	const lipraSubmenu = await Submenu.new({
+		text: "Lipra",
 		items: [
-			aboutNota,
+			aboutLipra,
 			settings,
 			await sep(),
 			services,
 			await sep(),
-			hideNota,
+			hideLipra,
 			hideOthers,
 			showAll,
 			await sep(),
-			quitNota,
+			quitLipra,
 		],
 	});
 
@@ -187,7 +187,7 @@ export async function setupAppMenu() {
 	// ─── Help Menu ─────────────────────────────────────────────
 	const version = await MenuItem.new({
 		id: "help-version",
-		text: "Nota Version",
+		text: "Lipra Version",
 		enabled: false,
 	});
 
@@ -199,7 +199,7 @@ export async function setupAppMenu() {
 	// ─── Build & Set Menu ──────────────────────────────────────
 	const menu = await Menu.new({
 		items: [
-			notaSubmenu,
+			lipraSubmenu,
 			fileSubmenu,
 			editSubmenu,
 			viewSubmenu,

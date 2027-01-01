@@ -3,12 +3,12 @@ import {
 	deleteWorkspace,
 	fetchWorkspace,
 	updateWorkspace,
-} from "@nota/db-local/data/workspace";
+} from "@lipra/db-local/data/workspace";
 import type {
 	CreateLocalWorkspace,
 	LocalWorkspace,
 	UpdateLocalWorkspace,
-} from "@nota/db-local/types";
+} from "@lipra/db-local/types";
 import type { ILocalWorkspaces } from "../types";
 
 export class LocalWorkspaces implements ILocalWorkspaces {

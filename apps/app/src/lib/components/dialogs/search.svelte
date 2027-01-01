@@ -19,9 +19,9 @@ import Check from "@lucide/svelte/icons/check";
 import Cloud from "@lucide/svelte/icons/cloud";
 import HardDrive from "@lucide/svelte/icons/hard-drive";
 import Star from "@lucide/svelte/icons/star";
-import { BarSpinner, IconsRenderer } from "@nota/ui/icons/index.js";
-import { Badge } from "@nota/ui/shadcn/badge/index.ts";
-import * as Command from "@nota/ui/shadcn/command/index.js";
+import { BarSpinner, IconsRenderer } from "@lipra/ui/icons/index.js";
+import { Badge } from "@lipra/ui/shadcn/badge/index.ts";
+import * as Command from "@lipra/ui/shadcn/command/index.js";
 import { getNotesContext } from "#lib/data/notes.svelte.ts";
 import {
 	snapshotsManager,
@@ -32,7 +32,7 @@ import { getWorkspaceContext } from "#lib/data/workspace.svelte.ts";
 import { formatBytes, formatDate } from "#lib/utils.ts";
 import { goto } from "$app/navigation";
 import { resolve } from "$app/paths";
-  import { buttonVariants } from "@nota/ui/shadcn/button/index.js";
+  import { buttonVariants } from "@lipra/ui/shadcn/button/index.js";
 
 const workspaceCtx = getWorkspaceContext();
 const notesCtx = getNotesContext();
@@ -265,7 +265,7 @@ const openSnapshot = (snapshot: UnifiedSnapshotItem) => {
     <div class="flex items-center gap-2">
       <div class="flex items-center gap-1.5 font-medium text-foreground/70">
         <span class="size-1.5 rounded-full bg-emerald-500 inline-block"></span>
-        <span class="text-[11px]">Nota</span>
+        <span class="text-[11px]">Lipra</span>
       </div>
       {#if currentWorkspace}
         <span class="text-muted-foreground/40 text-[10px]">•</span>

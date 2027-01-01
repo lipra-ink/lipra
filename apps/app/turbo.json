@@ -7,8 +7,8 @@
 			"outputs": [".svelte-kit/**"],
 			"env": [
 				"PUBLIC_SERVER_URL",
-				"PUBLIC_NOTA_APP_URL",
-				"PUBLIC_NOTA_URL",
+				"PUBLIC_LIPRA_APP_URL",
+				"PUBLIC_LIPRA_URL",
 				"PUBLIC_TURNSILE_SITE_KEY",
 				"GITHUB_API_TOKEN",
 				"SKIP_ENV_VALIDATION"

@@ -1,6 +1,6 @@
 /// This file holds all cache utilities for note permissions
 
-import type { NoteUserPermission } from "@nota/db/data/permissions";
+import type { NoteUserPermission } from "@lipra/db/data/permissions";
 import { cache } from ".";
 
 const NOTE_USER_PERMISSION_PREFIX = "permission:note";

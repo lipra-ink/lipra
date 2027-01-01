@@ -1,5 +1,5 @@
-import type { UpdateWorkspaceInput } from "@nota/db/data/workspace";
-import type { CloudWorkspace } from "@nota/db/types";
+import type { UpdateWorkspaceInput } from "@lipra/db/data/workspace";
+import type { CloudWorkspace } from "@lipra/db/types";
 import { createMutation, createQuery } from "@tanstack/svelte-query";
 import { isSignedIn } from "#lib/auth-session.svelte.ts";
 import { orpc, queryClient } from "#lib/orpc.ts";

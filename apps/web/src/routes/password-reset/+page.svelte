@@ -1,16 +1,16 @@
 <script lang="ts">
 import ChevronLeft from "@lucide/svelte/icons/chevron-left";
-import { toast } from "@nota/ui";
-import { BarSpinner } from "@nota/ui/icons/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import { Input } from "@nota/ui/shadcn/input/index.js";
-import { Label } from "@nota/ui/shadcn/label/index.js";
-import { cn } from "@nota/ui/utils";
+import { toast } from "@lipra/ui";
+import { BarSpinner } from "@lipra/ui/icons/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import { Input } from "@lipra/ui/shadcn/input/index.js";
+import { Label } from "@lipra/ui/shadcn/label/index.js";
+import { cn } from "@lipra/ui/utils";
 import { Turnstile } from "svelte-turnstile";
 import { AppLogo, TiltCard } from "#components/custom/index.js";
 import Particles from "#components/custom/landing/particles.svelte";
 import { authClient } from "#lib/auth-client.js";
-import { PUBLIC_NOTA_URL, PUBLIC_TURNSILE_SITE_KEY } from "$app/env/public";
+import { PUBLIC_LIPRA_URL, PUBLIC_TURNSILE_SITE_KEY } from "$app/env/public";
 import { resolve } from "$app/paths";
 import { page } from "$app/state";
 
@@ -74,7 +74,7 @@ const handleSubmit = async (e?: SubmitEvent) => {
 			// Requesting a reset link
 			const { error } = await authClient.requestPasswordReset({
 				email: email.trim().toLowerCase(),
-				redirectTo: `${PUBLIC_NOTA_URL || window.location.origin}/password-reset`,
+				redirectTo: `${PUBLIC_LIPRA_URL || window.location.origin}/password-reset`,
 				fetchOptions: {
 					headers: {
 						"x-captcha-response": captchaToken,
@@ -102,8 +102,8 @@ const handleSubmit = async (e?: SubmitEvent) => {
 </script>
 
 <svelte:head>
-  <title>Reset Password | Nota</title>
-  <meta name="description" content="Reset your Nota account password." />
+  <title>Reset Password | Lipra</title>
+  <meta name="description" content="Reset your Lipra account password." />
 </svelte:head>
 
 <Particles class="fixed top-0 size-full" />

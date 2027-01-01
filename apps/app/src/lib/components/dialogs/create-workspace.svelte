@@ -11,9 +11,9 @@ export const openCreateWorkspace = () => {
   import Cloud from "@lucide/svelte/icons/cloud";
   import HardDrive from "@lucide/svelte/icons/hard-drive";
   import Sparkles from "@lucide/svelte/icons/sparkles";
-  import { IconPicker } from "@nota/ui/icons/index.js";
-  import { BarSpinner, IconsRenderer } from "@nota/ui/icons/index.ts";
-  import { Button, buttonVariants } from "@nota/ui/shadcn/button/index.ts";
+  import { IconPicker } from "@lipra/ui/icons/index.js";
+  import { BarSpinner, IconsRenderer } from "@lipra/ui/icons/index.ts";
+  import { Button, buttonVariants } from "@lipra/ui/shadcn/button/index.ts";
   import {
     Dialog,
     DialogClose,
@@ -23,10 +23,10 @@ export const openCreateWorkspace = () => {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-  } from "@nota/ui/shadcn/dialog/index.ts";
-  import { Input } from "@nota/ui/shadcn/input/index.js";
-  import { Label } from "@nota/ui/shadcn/label/index.ts";
-  import { Switch } from "@nota/ui/shadcn/switch/index.ts";
+  } from "@lipra/ui/shadcn/dialog/index.ts";
+  import { Input } from "@lipra/ui/shadcn/input/index.js";
+  import { Label } from "@lipra/ui/shadcn/label/index.ts";
+  import { Switch } from "@lipra/ui/shadcn/switch/index.ts";
   import { slide } from "svelte/transition";
   import { getUserQuota, isSignedIn } from "#lib/auth-session.svelte.ts";
   import { getWorkspaceContext } from "#lib/data/workspace.svelte.ts";

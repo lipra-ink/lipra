@@ -60,14 +60,14 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           PUBLIC_SERVER_URL: ${{ vars.PUBLIC_SERVER_URL }}
-          PUBLIC_NOTA_URL: ${{ vars.PUBLIC_NOTA_URL }}
+          PUBLIC_LIPRA_URL: ${{ vars.PUBLIC_LIPRA_URL }}
           PUBLIC_APP_URL: ${{ vars.PUBLIC_APP_URL }}
           PUBLIC_REALTIME_URL: ${{ vars.PUBLIC_REALTIME_URL }}
 
         with:
           projectPath: "./apps/app"
           tagName: release-v__VERSION__
-          releaseName: "Nota v__VERSION__"
+          releaseName: "Lipra v__VERSION__"
           releaseBody: "See the assets to download this version and install."
           releaseDraft: true
           prerelease: false

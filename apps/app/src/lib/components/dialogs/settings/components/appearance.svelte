@@ -3,7 +3,7 @@ import Check from "@lucide/svelte/icons/check";
 import Paintbrush from "@lucide/svelte/icons/paintbrush";
 import Palette from "@lucide/svelte/icons/palette";
 import SunMoon from "@lucide/svelte/icons/sun-moon";
-import { ToggleMode } from "@nota/ui/custom/index.js";
+import { ToggleMode } from "@lipra/ui/custom/index.js";
 import { setTheme, themes } from "#lib/theme.ts";
 import { ISDESKTOP } from "#lib/utils.ts";
 import { setCorrectWindowMode } from "#lib/window.ts";

@@ -2,11 +2,11 @@
 import ArrowRight from "@lucide/svelte/icons/arrow-right";
 import MonitorSmartphone from "@lucide/svelte/icons/monitor-smartphone";
 import ShieldCheck from "@lucide/svelte/icons/shield-check";
-import { toast } from "@nota/ui";
-import { BarSpinner } from "@nota/ui/icons/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import { Input } from "@nota/ui/shadcn/input/index.js";
-import { cn } from "@nota/ui/utils";
+import { toast } from "@lipra/ui";
+import { BarSpinner } from "@lipra/ui/icons/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import { Input } from "@lipra/ui/shadcn/input/index.js";
+import { cn } from "@lipra/ui/utils";
 import { authClient } from "#lib/auth-client.ts";
 import { goto } from "$app/navigation";
 import { page } from "$app/state";
@@ -66,10 +66,10 @@ async function handleSubmit() {
 </script>
 
 <svelte:head>
-	<title>Device Authorization | Nota</title>
+	<title>Device Authorization | Lipra</title>
 	<meta
 		name="description"
-		content="Authorize a device to access your Nota account."
+		content="Authorize a device to access your Lipra account."
 	/>
 </svelte:head>
 

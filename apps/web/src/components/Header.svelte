@@ -1,5 +1,5 @@
 <script lang="ts">
-import { ToggleMode } from "@nota/ui";
+import { ToggleMode } from "@lipra/ui";
 import UserMenu from "./UserMenu.svelte";
 </script>
 

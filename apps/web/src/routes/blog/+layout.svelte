@@ -1,9 +1,9 @@
 <script lang="ts">
 import ArrowLeft from "@lucide/svelte/icons/arrow-left";
-import { ToggleMode } from "@nota/ui";
-import { Badge } from "@nota/ui/shadcn/badge/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import { Separator } from "@nota/ui/shadcn/separator/index.js";
+import { ToggleMode } from "@lipra/ui";
+import { Badge } from "@lipra/ui/shadcn/badge/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import { Separator } from "@lipra/ui/shadcn/separator/index.js";
 import { AppLogo } from "#components/custom/index.js";
 import Particles from "#components/custom/landing/particles.svelte";
 import { resolve } from "$app/paths";
@@ -65,7 +65,7 @@ const isBlogIndex = $derived(
 		{/if}
 		<ToggleMode />
 		<Button variant="default" href={resolve("/#pricing")} class="hidden sm:inline-flex">
-			Get Nota Free
+			Get Lipra Free
 		</Button>
 	</div>
 </header>
@@ -79,7 +79,7 @@ const isBlogIndex = $derived(
 		class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-4 px-4 sm:justify-between"
 	>
 		<div class="flex items-center gap-2">
-			<span>© 2026 Nota. Built natively with Svelte & Rust.</span>
+			<span>© 2026 Lipra. Built natively with Svelte & Rust.</span>
 		</div>
 		<div class="flex items-center gap-3 text-xs">
 			<a href={resolve("/(tnc)/terms")} class="hover:text-primary transition-colors">
@@ -90,7 +90,7 @@ const isBlogIndex = $derived(
 				Privacy Policy
 			</a>
 			<span>•</span>
-			<a href="mailto:contact@nota.ink" class="hover:text-primary transition-colors">
+			<a href="mailto:contact@lipra.ink" class="hover:text-primary transition-colors">
 				Contact Us
 			</a>
 		</div>

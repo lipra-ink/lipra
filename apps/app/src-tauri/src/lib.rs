@@ -29,7 +29,7 @@ fn get_or_create_stronghold_password(app: tauri::AppHandle) -> Result<String, St
 
     fs::create_dir_all(&local_data_dir).map_err(|e| e.to_string())?;
 
-    let key_path = local_data_dir.join("nota.key");
+    let key_path = local_data_dir.join("lipra.key");
     if key_path.exists() {
         let password = fs::read_to_string(&key_path).map_err(|e| e.to_string())?;
         Ok(password)

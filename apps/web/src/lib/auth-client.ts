@@ -1,5 +1,5 @@
 import { passkeyClient } from "@better-auth/passkey/client";
-import { toast } from "@nota/ui";
+import { toast } from "@lipra/ui";
 import { polarClient } from "@polar-sh/better-auth/client";
 import {
 	deviceAuthorizationClient,

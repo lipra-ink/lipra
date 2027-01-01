@@ -1,5 +1,5 @@
 {
-	"name": "@nota/ai",
+	"name": "@lipra/ai",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -19,7 +19,7 @@
 		"ai": "^7.0.68"
 	},
 	"devDependencies": {
-		"@nota/config": "workspace:*",
+		"@lipra/config": "workspace:*",
 		"@types/bun": "catalog:",
 		"typescript": "catalog:"
 	},

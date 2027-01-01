@@ -1,4 +1,4 @@
-import { deleteCachedUserQuota } from "@nota/cache/user_quota";
+import { deleteCachedUserQuota } from "@lipra/cache/user_quota";
 import {
 	createCloudSnapshot,
 	deleteCloudSnapshot,
@@ -6,10 +6,10 @@ import {
 	getSnapshotContent,
 	getSnapshotsForWorkspace,
 	restoreCloudSnapshot,
-} from "@nota/db/data/note_snapshots";
-import { getNotesMeta } from "@nota/db/data/notes";
-import { getNoteUserPermission } from "@nota/db/data/permissions";
-import { isWorkspaceOwner } from "@nota/db/data/workspace";
+} from "@lipra/db/data/note_snapshots";
+import { getNotesMeta } from "@lipra/db/data/notes";
+import { getNoteUserPermission } from "@lipra/db/data/permissions";
+import { isWorkspaceOwner } from "@lipra/db/data/workspace";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 import { protectedProcedure } from "..";

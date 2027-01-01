@@ -1,4 +1,4 @@
-import { cache } from "@nota/cache";
+import { cache } from "@lipra/cache";
 import type { Context } from "hono";
 import { getConnInfo } from "hono/bun";
 import { createMiddleware } from "hono/factory";

@@ -1,5 +1,5 @@
 <script lang="ts">
-import { cn } from "@nota/ui/utils";
+import { cn } from "@lipra/ui/utils";
 import { slide } from "svelte/transition";
 import { resolve } from "$app/paths";
 
@@ -9,7 +9,7 @@ interface Props {
 	class?: string;
 }
 
-let { showLogo = true, logo = "Nota", class: className = "" }: Props = $props();
+let { showLogo = true, logo = "Lipra", class: className = "" }: Props = $props();
 </script>
 
 <a class={cn('nodefault flex items-center', className)} href={resolve('/')}>

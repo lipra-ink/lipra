@@ -1,7 +1,7 @@
 import { Logger } from "@hocuspocus/extension-logger";
 import { Redis } from "@hocuspocus/extension-redis";
 import { Hocuspocus } from "@hocuspocus/server";
-import { env } from "@nota/env/server";
+import { env } from "@lipra/env/server";
 import { onAuthenticate } from "./hooks/on-authenticate";
 import { onLoadDocument } from "./hooks/on-load-document";
 import { onStoreDocument } from "./hooks/on-store-document";
@@ -23,7 +23,7 @@ const parseRedisUrl = (url: string) => {
 };
 
 export const hocuspocus = new Hocuspocus({
-	name: "nota-realtime",
+	name: "lipra-realtime",
 	extensions: [new Logger(), new Redis(parseRedisUrl(env.VALKEY_URL))],
 	onAuthenticate,
 	onLoadDocument,

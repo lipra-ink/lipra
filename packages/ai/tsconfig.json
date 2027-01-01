@@ -1,5 +1,5 @@
 {
-	"extends": "@nota/config/tsconfig.base.json",
+	"extends": "@lipra/config/tsconfig.base.json",
 	"compilerOptions": {
 		"rewriteRelativeImportExtensions": true,
 		"sourceMap": true,

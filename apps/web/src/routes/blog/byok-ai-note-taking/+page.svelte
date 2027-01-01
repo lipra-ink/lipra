@@ -1,11 +1,11 @@
 <script lang="ts">
 import Check from "@lucide/svelte/icons/check";
 import LinkIcon from "@lucide/svelte/icons/link";
-import { toast } from "@nota/ui";
-import { Badge } from "@nota/ui/shadcn/badge/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import * as Card from "@nota/ui/shadcn/card/index.js";
-import { Separator } from "@nota/ui/shadcn/separator/index.js";
+import { toast } from "@lipra/ui";
+import { Badge } from "@lipra/ui/shadcn/badge/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import * as Card from "@lipra/ui/shadcn/card/index.js";
+import { Separator } from "@lipra/ui/shadcn/separator/index.js";
 import { resolve } from "$app/paths";
 
 let copied = $state(false);
@@ -25,7 +25,7 @@ async function copyArticleLink() {
 </script>
 
 <svelte:head>
-  <title>BYOK & Free On-Device AI: The Case for At-Cost AI | Nota Blog</title>
+  <title>BYOK & Free On-Device AI: The Case for At-Cost AI | Lipra Blog</title>
   <meta
     name="description"
     content="Why recurring AI subscription markups are unnecessary: connect direct API keys at wholesale token cost, or use free on-device Apple Intelligence on macOS."
@@ -50,7 +50,7 @@ async function copyArticleLink() {
   </p>
 
   <div class="flex items-center justify-between border-y py-3 text-xs text-muted-foreground">
-    <span>By Tsuzat & The Nota Team</span>
+    <span>By Tsuzat & The Lipra Team</span>
     <Button variant="ghost" size="sm" class="h-7 text-xs gap-1.5" onclick={copyArticleLink}>
       {#if copied}
         <Check class="size-3.5 text-emerald-500" />
@@ -65,7 +65,7 @@ async function copyArticleLink() {
 
 <article class="prose prose-neutral dark:prose-invert max-w-none space-y-8 text-foreground/90 leading-relaxed">
   <p>
-    The integration of Large Language Models into text editors has transformed personal productivity. From generating document outlines to synthesizing meeting action items, AI assistance is quickly becoming standard. However, the commercial pricing strategy chosen by mainstream SaaS suites has created significant user frustration: the recurring AI subscription tax. Nota takes a different approach, giving you <strong>on-device Apple Intelligence for free</strong> alongside optional BYOK and hosted credits.
+    The integration of Large Language Models into text editors has transformed personal productivity. From generating document outlines to synthesizing meeting action items, AI assistance is quickly becoming standard. However, the commercial pricing strategy chosen by mainstream SaaS suites has created significant user frustration: the recurring AI subscription tax. Lipra takes a different approach, giving you <strong>on-device Apple Intelligence for free</strong> alongside optional BYOK and hosted credits.
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
@@ -85,7 +85,7 @@ async function copyArticleLink() {
     </Card.Root>
 
     <Card.Root class="p-5">
-      <div class="text-xs text-muted-foreground font-medium">Nota BYOK Model</div>
+      <div class="text-xs text-muted-foreground font-medium">Lipra BYOK Model</div>
       <div class="text-2xl font-bold text-foreground mt-1">~$3 – $5 / yr</div>
       <div class="text-xs text-muted-foreground mt-1">Pay direct provider token costs for actual usage.</div>
     </Card.Root>
@@ -98,11 +98,11 @@ async function copyArticleLink() {
   </div>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
-    The Nota BYOK Approach
+    The Lipra BYOK Approach
   </h2>
 
   <p>
-    Nota supports a <strong>Bring Your Own Key (BYOK)</strong> architecture. In the desktop application settings, you can securely store your personal API keys for OpenAI (GPT-4o), Anthropic (Claude 3.5), or Google (Gemini).
+    Lipra supports a <strong>Bring Your Own Key (BYOK)</strong> architecture. In the desktop application settings, you can securely store your personal API keys for OpenAI (GPT-4o), Anthropic (Claude 3.5), or Google (Gemini).
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
@@ -110,17 +110,17 @@ async function copyArticleLink() {
   </h2>
 
   <p>
-    On supported Apple Silicon Macs with Apple Intelligence enabled, Nota can call Apple's <strong>Foundation Models</strong> directly. There is no API key, no account credit, and no subscription—the on-device model is free to use. Your prompts and note content are processed locally on your Mac, so AI assistance works even without a network connection.
+    On supported Apple Silicon Macs with Apple Intelligence enabled, Lipra can call Apple's <strong>Foundation Models</strong> directly. There is no API key, no account credit, and no subscription—the on-device model is free to use. Your prompts and note content are processed locally on your Mac, so AI assistance works even without a network connection.
   </p>
 
   <p>
-    For longer documents that need more context, Nota can optionally route requests to Apple's <strong>Private Cloud Compute</strong>, which runs on Apple Silicon servers with end-to-end encrypted requests. If Private Cloud Compute is unavailable, Nota falls back to the on-device model automatically.
+    For longer documents that need more context, Lipra can optionally route requests to Apple's <strong>Private Cloud Compute</strong>, which runs on Apple Silicon servers with end-to-end encrypted requests. If Private Cloud Compute is unavailable, Lipra falls back to the on-device model automatically.
   </p>
 
   <div class="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-5 my-6">
     <div class="font-semibold text-foreground text-sm">Free, private, and built into macOS</div>
     <div class="text-xs text-muted-foreground mt-1 leading-relaxed">
-      Apple Intelligence requires a supported Apple Silicon Mac with Apple Intelligence turned on. No Nota account, API key, or credit balance is needed for on-device inference.
+      Apple Intelligence requires a supported Apple Silicon Mac with Apple Intelligence turned on. No Lipra account, API key, or credit balance is needed for on-device inference.
     </div>
   </div>
 
@@ -136,7 +136,7 @@ async function copyArticleLink() {
   </ul>
 
   <p>
-    If you'd rather not manage developer API keys, Nota also runs Apple Intelligence on-device for free on supported Macs, and Nota Pro includes bundled server-side credits for hosted inference.
+    If you'd rather not manage developer API keys, Lipra also runs Apple Intelligence on-device for free on supported Macs, and Lipra Pro includes bundled server-side credits for hosted inference.
   </p>
 </article>
 
@@ -145,9 +145,9 @@ async function copyArticleLink() {
 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 rounded-lg border bg-muted/20">
   <div class="space-y-1 text-center sm:text-left">
     <div class="font-semibold text-foreground">Write with private, at-cost AI</div>
-    <div class="text-xs text-muted-foreground">Free on-device Apple Intelligence and BYOK, available on the Nota Desktop App.</div>
+    <div class="text-xs text-muted-foreground">Free on-device Apple Intelligence and BYOK, available on the Lipra Desktop App.</div>
   </div>
   <Button href={resolve("/#pricing")}>
-    Try Nota Free
+    Try Lipra Free
   </Button>
 </div>

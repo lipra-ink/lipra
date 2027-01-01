@@ -1,6 +1,6 @@
 <script lang="ts">
-import { Button, buttonVariants } from "@nota/ui/shadcn/button/index.ts";
-import * as Select from "@nota/ui/shadcn/select/index.ts";
+import { Button, buttonVariants } from "@lipra/ui/shadcn/button/index.ts";
+import * as Select from "@lipra/ui/shadcn/select/index.ts";
 
 import { getArtifacts, type ReleaseAssetsResponse } from "./artifacts";
 import Mac from "./icons/mac.svelte";

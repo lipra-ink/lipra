@@ -1,10 +1,10 @@
 [package]
 name = "app"
 version = "0.9.95-beta"
-description = "Nota"
+description = "Lipra"
 authors = ["Tsuzat"]
 license = "MIT"
-repository = "https://github.com/Tsuzat/Nota"
+repository = "https://github.com/lipra-ink/lipra"
 edition = "2021"
 rust-version = "1.77.2"
 

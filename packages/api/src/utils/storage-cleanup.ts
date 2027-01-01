@@ -1,10 +1,10 @@
-import { deleteCachedUserQuota } from "@nota/cache/user_quota";
+import { deleteCachedUserQuota } from "@lipra/cache/user_quota";
 import {
 	getNoteCleanableStorage,
 	getWorkspaceCleanableStorage,
-} from "@nota/db/data/storage_cleanup";
-import { decrementUserStorage } from "@nota/db/data/user_quota";
-import { env } from "@nota/env/server";
+} from "@lipra/db/data/storage_cleanup";
+import { decrementUserStorage } from "@lipra/db/data/user_quota";
+import { env } from "@lipra/env/server";
 import { S3Client } from "bun";
 
 let s3Client: S3Client | null = null;

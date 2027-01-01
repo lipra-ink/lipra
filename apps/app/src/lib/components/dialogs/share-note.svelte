@@ -11,32 +11,32 @@ import Sparkles from "@lucide/svelte/icons/sparkles";
 import Trash2 from "@lucide/svelte/icons/trash-2";
 import UserPlus from "@lucide/svelte/icons/user-plus";
 import Users from "@lucide/svelte/icons/users";
-import type { PublishMeta } from "@nota/db/data/publish";
-import type { GuestRole } from "@nota/db/types";
-import { getHTMLBody, toast } from "@nota/ui";
-import type { Editor } from "@nota/ui/edra/tiptap/index.js";
-import { BarSpinner } from "@nota/ui/icons/index.js";
+import type { PublishMeta } from "@lipra/db/data/publish";
+import type { GuestRole } from "@lipra/db/types";
+import { getHTMLBody, toast } from "@lipra/ui";
+import type { Editor } from "@lipra/ui/edra/tiptap/index.js";
+import { BarSpinner } from "@lipra/ui/icons/index.js";
 import {
 	Avatar,
 	AvatarFallback,
 	AvatarImage,
-} from "@nota/ui/shadcn/avatar/index.ts";
-import { Badge } from "@nota/ui/shadcn/badge/index.ts";
-import { Button } from "@nota/ui/shadcn/button/index.ts";
-import { Input } from "@nota/ui/shadcn/input/index.ts";
+} from "@lipra/ui/shadcn/avatar/index.ts";
+import { Badge } from "@lipra/ui/shadcn/badge/index.ts";
+import { Button } from "@lipra/ui/shadcn/button/index.ts";
+import { Input } from "@lipra/ui/shadcn/input/index.ts";
 import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
-} from "@nota/ui/shadcn/popover/index.ts";
-import * as Select from "@nota/ui/shadcn/select/index.ts";
-import { Separator } from "@nota/ui/shadcn/separator/index.ts";
+} from "@lipra/ui/shadcn/popover/index.ts";
+import * as Select from "@lipra/ui/shadcn/select/index.ts";
+import { Separator } from "@lipra/ui/shadcn/separator/index.ts";
 import {
 	Tabs,
 	TabsContent,
 	TabsList,
 	TabsTrigger,
-} from "@nota/ui/shadcn/tabs/index.ts";
+} from "@lipra/ui/shadcn/tabs/index.ts";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { slide } from "svelte/transition";
 import { getAuthSession, getUserQuota } from "#lib/auth-session.svelte.ts";
@@ -44,7 +44,7 @@ import { CloudGuests } from "#lib/data/cloud/guests.svelte.ts";
 import type { NoteMeta } from "#lib/data/types.js";
 import { client } from "#lib/orpc.ts";
 import { formatDate, ISDESKTOP } from "#lib/utils.ts";
-import { PUBLIC_NOTA_URL } from "$app/env/public";
+import { PUBLIC_LIPRA_URL } from "$app/env/public";
 
 let {
 	noteId,
@@ -147,8 +147,8 @@ const isOutOfSync = $derived(
 
 const publicUrl = $derived(
 	publishMeta?.slug
-		? `${PUBLIC_NOTA_URL}/p/${publishMeta.slug}`
-		: `${PUBLIC_NOTA_URL}/p/${noteId}`,
+		? `${PUBLIC_LIPRA_URL}/p/${publishMeta.slug}`
+		: `${PUBLIC_LIPRA_URL}/p/${noteId}`,
 );
 
 const fetchPublishMeta = async () => {
@@ -237,7 +237,7 @@ const handleOpenLink = () => {
 };
 
 const handleOpenPricing = () => {
-	const url = `${PUBLIC_NOTA_URL}/pricing`;
+	const url = `${PUBLIC_LIPRA_URL}/pricing`;
 	if (ISDESKTOP) {
 		openUrl(url);
 	} else {

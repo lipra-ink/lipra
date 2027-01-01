@@ -1,5 +1,5 @@
 {
-  "name": "nota",
+  "name": "lipra",
   "private": true,
   "workspaces": {
     "packages": [
@@ -38,9 +38,9 @@
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
-    "build:app": "turbo run build --filter=@nota/app...",
-    "build:web": "turbo run build --filter=@nota/web...",
-    "build:server": "turbo run build --filter=@nota/server...",
+    "build:app": "turbo run build --filter=@lipra/app...",
+    "build:web": "turbo run build --filter=@lipra/web...",
+    "build:server": "turbo run build --filter=@lipra/server...",
     "build:affected": "turbo run build --affected",
     "lint": "turbo run lint",
     "format": "turbo run format",
@@ -48,26 +48,26 @@
     "check:ci": "turbo run check:ci",
     "check-types": "turbo run check-types",
     "dev:web": "turbo run dev -F web",
-    "dev:server": "turbo run dev -F @nota/server",
+    "dev:server": "turbo run dev -F @lipra/server",
     "dev:app": "turbo run dev -F app",
-    "auth:generate": "turbo run auth:generate -F @nota/auth",
-    "db:push": "turbo run db:push -F @nota/db",
-    "db:studio": "turbo run db:studio -F @nota/db",
-    "db:generate": "turbo run db:generate -F @nota/db",
-    "db:migrate": "turbo run db:migrate -F @nota/db",
+    "auth:generate": "turbo run auth:generate -F @lipra/auth",
+    "db:push": "turbo run db:push -F @lipra/db",
+    "db:studio": "turbo run db:studio -F @lipra/db",
+    "db:generate": "turbo run db:generate -F @lipra/db",
+    "db:migrate": "turbo run db:migrate -F @lipra/db",
     "docker:build": "docker compose build",
     "docker:up": "docker compose up -d --build",
     "docker:down": "docker compose down",
     "docker:logs": "docker compose logs -f"
   },
   "dependencies": {
-    "@nota/env": "workspace:*",
+    "@lipra/env": "workspace:*",
     "dotenv": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.10",
-    "@nota/config": "workspace:*",
+    "@lipra/config": "workspace:*",
     "@types/bun": "catalog:",
     "turbo": "^2.10.12",
     "typescript": "catalog:"

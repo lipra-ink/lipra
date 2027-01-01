@@ -1,5 +1,5 @@
 <script lang="ts">
-import { cn } from "@nota/ui/utils";
+import { cn } from "@lipra/ui/utils";
 
 interface BorderBeamProps {
 	size?: number;

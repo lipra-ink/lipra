@@ -2,9 +2,9 @@
 import CircleCheck from "@lucide/svelte/icons/circle-check";
 import Sparkles from "@lucide/svelte/icons/sparkles";
 import Star from "@lucide/svelte/icons/star";
-import { toast } from "@nota/ui";
-import { Button } from "@nota/ui/components/ui/button/index.ts";
-import { cn } from "@nota/ui/utils";
+import { toast } from "@lipra/ui";
+import { Button } from "@lipra/ui/components/ui/button/index.ts";
+import { cn } from "@lipra/ui/utils";
 import { AnimatePresence, createLayoutMotion } from "motion-sv";
 import { onMount } from "svelte";
 import { authClient } from "#lib/auth-client.ts";
@@ -68,7 +68,7 @@ const plans = $derived<Plan[]>([
 			text: "Copy Brew Command",
 			onclick: () => {
 				window.navigator.clipboard.writeText(
-					"brew install --cask Tsuzat/tap/nota",
+					"brew install --cask Tsuzat/tap/lipra",
 				);
 			},
 		},

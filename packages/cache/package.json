@@ -1,5 +1,5 @@
 {
-	"name": "@nota/cache",
+	"name": "@lipra/cache",
 	"type": "module",
 	"exports": {
 		".": {
@@ -16,14 +16,14 @@
 		"check:ci": "bunx @biomejs/biome check ."
 	},
 	"dependencies": {
-		"@nota/env": "workspace:*",
+		"@lipra/env": "workspace:*",
 		"dotenv": "catalog:",
 		"zod": "catalog:",
-		"@nota/db": "workspace:*",
+		"@lipra/db": "workspace:*",
 		"@types/bun": "catalog:"
 	},
 	"devDependencies": {
-		"@nota/config": "workspace:*",
+		"@lipra/config": "workspace:*",
 		"typescript": "catalog:"
 	}
 }

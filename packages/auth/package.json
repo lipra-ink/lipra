@@ -1,5 +1,5 @@
 {
-	"name": "@nota/auth",
+	"name": "@lipra/auth",
 	"type": "module",
 	"exports": {
 		".": {
@@ -17,9 +17,9 @@
 		"check:ci": "bunx @biomejs/biome check ."
 	},
 	"dependencies": {
-		"@nota/db": "workspace:*",
-		"@nota/email": "workspace:*",
-		"@nota/env": "workspace:*",
+		"@lipra/db": "workspace:*",
+		"@lipra/email": "workspace:*",
+		"@lipra/env": "workspace:*",
 		"@polar-sh/better-auth": "catalog:",
 		"@polar-sh/sdk": "^0.49.0",
 		"better-auth": "catalog:",
@@ -28,7 +28,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@nota/config": "workspace:*",
+		"@lipra/config": "workspace:*",
 		"typescript": "catalog:"
 	}
 }

@@ -3,13 +3,13 @@ import CloudSync from "@lucide/svelte/icons/cloud-sync";
 import LogOut from "@lucide/svelte/icons/log-out";
 import Sparkles from "@lucide/svelte/icons/sparkles";
 import User from "@lucide/svelte/icons/user";
-import * as Avatar from "@nota/ui/shadcn/avatar/index.ts";
-import { Badge } from "@nota/ui/shadcn/badge/index.ts";
-import { Button } from "@nota/ui/shadcn/button/index.ts";
+import * as Avatar from "@lipra/ui/shadcn/avatar/index.ts";
+import { Badge } from "@lipra/ui/shadcn/badge/index.ts";
+import { Button } from "@lipra/ui/shadcn/button/index.ts";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { getAuthSession, getUserQuota } from "#lib/auth-session.svelte.ts";
 import { signOut } from "#lib/signout.ts";
-import { PUBLIC_NOTA_URL } from "$app/env/public";
+import { PUBLIC_LIPRA_URL } from "$app/env/public";
 
 const user = $derived(getAuthSession().data?.user);
 const userQuota = getUserQuota();
@@ -67,7 +67,7 @@ const userQuota = getUserQuota();
             </div>
             <Button
               variant="link"
-              onclick={() => openUrl(`${PUBLIC_NOTA_URL}/profile`)}
+              onclick={() => openUrl(`${PUBLIC_LIPRA_URL}/profile`)}
               >See Usage</Button
             >
           {/if}
@@ -83,7 +83,7 @@ const userQuota = getUserQuota();
               variant="outline"
               size="sm"
               class="gap-1.5 font-medium rounded-lg"
-              onclick={() => openUrl(`${PUBLIC_NOTA_URL}#pricing`)}
+              onclick={() => openUrl(`${PUBLIC_LIPRA_URL}#pricing`)}
             >
               <span>Upgrade to Pro</span>
               
@@ -101,7 +101,7 @@ const userQuota = getUserQuota();
         <Button
           variant="outline"
           size="sm"
-          href={`${PUBLIC_NOTA_URL}/account`}
+          href={`${PUBLIC_LIPRA_URL}/account`}
           target="_blank"
         >
           <User />
@@ -120,7 +120,7 @@ const userQuota = getUserQuota();
         </div>
         <div class="space-y-0.5 max-w-sm">
           <h3 class="font-semibold text-lg tracking-tight text-foreground">
-            Sign in to Nota
+            Sign in to Lipra
           </h3>
           <p class="text-xs text-muted-foreground leading-snug">
             Sync your notes seamlessly across desktop and mobile with end-to-end

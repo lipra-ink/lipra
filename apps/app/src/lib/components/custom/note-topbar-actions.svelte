@@ -16,16 +16,16 @@ import Minimize2 from "@lucide/svelte/icons/minimize-2";
 import Star from "@lucide/svelte/icons/star";
 import Trash2 from "@lucide/svelte/icons/trash-2";
 import Upload from "@lucide/svelte/icons/upload";
-import { getFullHTML, SimpleToolTip, toast } from "@nota/ui";
-import { openDeleteConfirmation } from "@nota/ui/custom/dialogs/confirm-delete.svelte";
+import { getFullHTML, SimpleToolTip, toast } from "@lipra/ui";
+import { openDeleteConfirmation } from "@lipra/ui/custom/dialogs/confirm-delete.svelte";
 import {
 	type Editor,
 	useEditorTransaction,
-} from "@nota/ui/edra/tiptap/index.js";
-import { Button, buttonVariants } from "@nota/ui/shadcn/button/index.js";
-import * as DropdownMenu from "@nota/ui/shadcn/dropdown-menu/index.js";
-import { Switch } from "@nota/ui/shadcn/switch/index.js";
-import { cn } from "@nota/ui/utils";
+} from "@lipra/ui/edra/tiptap/index.js";
+import { Button, buttonVariants } from "@lipra/ui/shadcn/button/index.js";
+import * as DropdownMenu from "@lipra/ui/shadcn/dropdown-menu/index.js";
+import { Switch } from "@lipra/ui/shadcn/switch/index.js";
+import { cn } from "@lipra/ui/utils";
 import { fade } from "svelte/transition";
 import { exportFile, exportPDF } from "#lib/data/exports.ts";
 import { importFile } from "#lib/data/imports.ts";
@@ -89,7 +89,7 @@ const toggleFullWidth = (e?: Event) => {
 	}
 	isFullWidth = !isFullWidth;
 	if (typeof localStorage !== "undefined") {
-		localStorage.setItem("nota-full-width", String(isFullWidth));
+		localStorage.setItem("lipra-full-width", String(isFullWidth));
 	}
 	toast.success(isFullWidth ? "Full width enabled" : "Default width restored");
 };

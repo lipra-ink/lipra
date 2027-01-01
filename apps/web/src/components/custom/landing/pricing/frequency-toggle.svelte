@@ -3,7 +3,7 @@ export type FREQUENCY = "monthly" | "yearly";
 </script>
 
 <script lang="ts">
-  import { cn } from "@nota/ui/utils";
+  import { cn } from "@lipra/ui/utils";
   import { createLayoutMotion } from "motion-sv";
   import type { HTMLAttributes } from "svelte/elements";
 

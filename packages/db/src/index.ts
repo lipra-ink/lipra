@@ -1,4 +1,4 @@
-import { env } from "@nota/env/server";
+import { env } from "@lipra/env/server";
 import { SQL } from "bun";
 import { drizzle } from "drizzle-orm/bun-sql";
 import { relations } from "./schema/relations";

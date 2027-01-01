@@ -1,4 +1,4 @@
-import { toast } from "@nota/ui";
+import { toast } from "@lipra/ui";
 import { authClient } from "./auth-client";
 
 export const handleSignout = async () => {

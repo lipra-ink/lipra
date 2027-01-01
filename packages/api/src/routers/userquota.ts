@@ -1,4 +1,4 @@
-import { getUserQuotaWithCache } from "@nota/cache/user_quota";
+import { getUserQuotaWithCache } from "@lipra/cache/user_quota";
 import { protectedProcedure } from "../index";
 
 export const quotaRouter = {

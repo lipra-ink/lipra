@@ -25,18 +25,18 @@ import Layers from "@lucide/svelte/icons/layers";
 import RefreshCw from "@lucide/svelte/icons/refresh-cw";
 import Sparkles from "@lucide/svelte/icons/sparkles";
 import Clock from "@lucide/svelte/icons/clock-4";
-import { toast } from "@nota/ui";
-import { BarSpinner, Github, } from "@nota/ui/icons/index.js";
-import { Badge } from "@nota/ui/shadcn/badge/index.ts";
-import { Button } from "@nota/ui/shadcn/button/index.ts";
+import { toast } from "@lipra/ui";
+import { BarSpinner, Github, } from "@lipra/ui/icons/index.js";
+import { Badge } from "@lipra/ui/shadcn/badge/index.ts";
+import { Button } from "@lipra/ui/shadcn/button/index.ts";
 import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
 	DialogHeader,
 	DialogTitle,
-} from "@nota/ui/shadcn/dialog/index.ts";
-import { Separator } from "@nota/ui/shadcn/separator/index.ts";
+} from "@lipra/ui/shadcn/dialog/index.ts";
+import { Separator } from "@lipra/ui/shadcn/separator/index.ts";
 
 let appVersion = $state("0.9.94-beta");
 let tauriVersion = $state("");
@@ -147,7 +147,7 @@ async function handleCheckForUpdates() {
 
 async function copySystemDiagnostics() {
 	const details = [
-		"### Nota System Diagnostics",
+		"### Lipra System Diagnostics",
 		`- **App Version:** v${appVersion}`,
 		tauriVersion ? `- **Tauri Core:** v${tauriVersion}` : null,
 		osType ? `- **OS:** ${osType} ${osVersion}`.trim() : null,
@@ -177,9 +177,9 @@ async function copySystemDiagnostics() {
     class="overflow-hidden bg-popover/85 backdrop-blur-2xl p-0 sm:max-w-120 rounded-2xl shadow-2xl border flex flex-col gap-0"
   >
     <DialogHeader class="sr-only">
-      <DialogTitle>About Nota</DialogTitle>
+      <DialogTitle>About Lipra</DialogTitle>
       <DialogDescription>
-        Information about Nota, version details, and system specifications.
+        Information about Lipra, version details, and system specifications.
       </DialogDescription>
     </DialogHeader>
 
@@ -202,7 +202,7 @@ async function copySystemDiagnostics() {
         >
           <img
             src="/favicon.png"
-            alt="Nota Logo"
+            alt="Lipra Logo"
             class="size-11 object-contain drop-shadow-sm"
           />
         </div>
@@ -211,7 +211,7 @@ async function copySystemDiagnostics() {
       <!-- Title & Badges -->
       <div class="flex items-center gap-2">
         <h2 class="text-xl font-bold tracking-tight text-foreground">
-          Nota
+          Lipra
         </h2>
         <Badge
           variant="secondary"
@@ -248,7 +248,7 @@ async function copySystemDiagnostics() {
                 Update available: v{updateInfo?.version}
               </span>
               <span class="text-[11px] text-muted-foreground">
-                A new version of Nota is ready
+                A new version of Lipra is ready
               </span>
             </div>
           {:else if updateStatus === "up-to-date"}
@@ -260,7 +260,7 @@ async function copySystemDiagnostics() {
             </span>
           {:else}
             <Clock class="size-4 shrink-0 text-muted-foreground" />
-            <span class="text-muted-foreground truncate">Keep Nota up to date</span>
+            <span class="text-muted-foreground truncate">Keep Lipra up to date</span>
           {/if}
         </div>
 
@@ -269,7 +269,7 @@ async function copySystemDiagnostics() {
             <Button
               size="sm"
               class="h-7 text-xs px-2.5"
-              onclick={() => openExternalUrl("https://github.com/Tsuzat/Nota/releases")}
+              onclick={() => openExternalUrl("https://github.com/lipra-ink/lipra/releases")}
             >
               Get Update
             </Button>
@@ -320,7 +320,7 @@ async function copySystemDiagnostics() {
             <Clock class="size-3.5" />
           </div>
           <div class="min-w-0">
-            <div class="text-[11px] text-muted-foreground font-medium">Nota Version</div>
+            <div class="text-[11px] text-muted-foreground font-medium">Lipra Version</div>
             <div class="font-mono font-medium text-foreground truncate">v{appVersion}</div>
           </div>
         </div>
@@ -368,7 +368,7 @@ async function copySystemDiagnostics() {
           variant="outline"
           size="sm"
           class="h-8 text-xs gap-1.5 px-2 hover:bg-muted/60"
-          onclick={() => openExternalUrl("https://nota.ink")}
+          onclick={() => openExternalUrl("https://lipra.ink")}
         >
           <Globe class="size-3.5 text-primary" />
           <span>Website</span>
@@ -378,7 +378,7 @@ async function copySystemDiagnostics() {
           variant="outline"
           size="sm"
           class="h-8 text-xs gap-1.5 px-2 hover:bg-muted/60"
-          onclick={() => openExternalUrl("https://github.com/Tsuzat/Nota")}
+          onclick={() => openExternalUrl("https://github.com/lipra-ink/lipra")}
         >
           <Github class="size-3.5" />
           <span>GitHub</span>
@@ -388,7 +388,7 @@ async function copySystemDiagnostics() {
           variant="outline"
           size="sm"
           class="h-8 text-xs gap-1.5 px-2 hover:bg-muted/60"
-          onclick={() => openExternalUrl("https://github.com/Tsuzat/Nota/releases")}
+          onclick={() => openExternalUrl("https://github.com/lipra-ink/lipra/releases")}
         >
           <Sparkles class="size-3.5 text-amber-500" />
           <span>Releases</span>
@@ -398,7 +398,7 @@ async function copySystemDiagnostics() {
           variant="outline"
           size="sm"
           class="h-8 text-xs gap-1.5 px-2 hover:bg-muted/60"
-          onclick={() => openExternalUrl("https://github.com/Tsuzat/Nota/issues")}
+          onclick={() => openExternalUrl("https://github.com/lipra-ink/lipra/issues")}
         >
           <Bug class="size-3.5 text-rose-500" />
           <span>Issues</span>

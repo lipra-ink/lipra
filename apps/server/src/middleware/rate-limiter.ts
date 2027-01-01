@@ -1,4 +1,4 @@
-import { cache } from "@nota/cache";
+import { cache } from "@lipra/cache";
 import { createMiddleware } from "hono/factory";
 import { banIP, getIP } from "./security";
 
@@ -14,7 +14,7 @@ export const rateLimitMiddleware = createMiddleware(async (c, next) => {
 
 	const origin = c.req.header("Origin") || "";
 	const isKnownOrigin =
-		origin.endsWith(".nota.ink") ||
+		origin.endsWith(".lipra.ink") ||
 		origin === "tauri://localhost" ||
 		origin === "https://tauri.localhost";
 

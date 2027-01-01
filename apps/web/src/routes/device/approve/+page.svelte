@@ -2,10 +2,10 @@
 import CheckCircle2 from "@lucide/svelte/icons/check-circle-2";
 import ShieldQuestion from "@lucide/svelte/icons/shield-question";
 import XCircle from "@lucide/svelte/icons/x-circle";
-import { toast } from "@nota/ui";
-import { BarSpinner } from "@nota/ui/icons/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import { cn } from "@nota/ui/utils";
+import { toast } from "@lipra/ui";
+import { BarSpinner } from "@lipra/ui/icons/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import { cn } from "@lipra/ui/utils";
 import Particles from "#components/custom/landing/particles.svelte";
 import { authClient } from "#lib/auth-client.ts";
 import { goto } from "$app/navigation";
@@ -75,7 +75,7 @@ async function handleDeny() {
 						</h1>
 						<p class="text-sm text-muted-foreground px-2">
 							Your device has been authorized successfully. You can close this tab
-							and return to the Nota app.
+							and return to the Lipra app.
 						</p>
 					</div>
 				</div>
@@ -103,7 +103,7 @@ async function handleDeny() {
 					<div class="space-y-1.5">
 						<h1 class="text-2xl font-bold tracking-tight">Approve Access Request</h1>
 						<p class="text-sm text-muted-foreground">
-							A device is requesting access to your Nota account.
+							A device is requesting access to your Lipra account.
 						</p>
 					</div>
 				</div>
@@ -159,9 +159,9 @@ async function handleDeny() {
 </div>
 
 <svelte:head>
-	<title>Approve Device | Nota</title>
+	<title>Approve Device | Lipra</title>
 	<meta
 		name="description"
-		content="Approve or deny a device requesting access to your Nota account."
+		content="Approve or deny a device requesting access to your Lipra account."
 	/>
 </svelte:head>

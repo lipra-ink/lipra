@@ -2,7 +2,7 @@
 import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 import House from "@lucide/svelte/icons/house";
 import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
-import { Button } from "@nota/ui/components/ui/button/index.ts";
+import { Button } from "@lipra/ui/components/ui/button/index.ts";
 import Particles from "#components/custom/landing/particles.svelte";
 import { page } from "$app/state";
 </script>

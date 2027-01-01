@@ -2,7 +2,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { authClient } from "./auth-client";
 import { secureStorage } from "./platform/securestorage";
 
-const CLIENT_ID = "nota-desktop";
+const CLIENT_ID = "lipra-desktop";
 const GRANT_TYPE = "urn:ietf:params:oauth:grant-type:device_code";
 
 export type DeviceAuthStatus =

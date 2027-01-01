@@ -1,12 +1,12 @@
 <script lang="ts">
 import { HocuspocusProvider } from "@hocuspocus/provider";
-import { SimpleToolTip, toast } from "@nota/ui";
-import { createEditor, Edra } from "@nota/ui/edra/shadcn/index.js";
-import type { Editor } from "@nota/ui/edra/tiptap/index.js";
-import { IconPicker, IconsRenderer } from "@nota/ui/icons/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import { Skeleton } from "@nota/ui/shadcn/skeleton/index.js";
-import { cn } from "@nota/ui/utils";
+import { SimpleToolTip, toast } from "@lipra/ui";
+import { createEditor, Edra } from "@lipra/ui/edra/shadcn/index.js";
+import type { Editor } from "@lipra/ui/edra/tiptap/index.js";
+import { IconPicker, IconsRenderer } from "@lipra/ui/icons/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import { Skeleton } from "@lipra/ui/shadcn/skeleton/index.js";
+import { cn } from "@lipra/ui/utils";
 import { onDestroy } from "svelte";
 import type { Doc } from "yjs";
 import { getAuthSession } from "#lib/auth-session.svelte.js";
@@ -36,7 +36,7 @@ let isNotFound = $state(false);
 let isLocked = $state(false);
 let isFullWidth = $state(
 	typeof localStorage !== "undefined" &&
-		localStorage.getItem("nota-full-width") === "true",
+		localStorage.getItem("lipra-full-width") === "true",
 );
 
 onDestroy(() => {
@@ -110,7 +110,7 @@ const { data } = $props();
 </script>
 
 <svelte:head>
-  <title>{note?.name ?? "Loading..."} - Nota</title>
+  <title>{note?.name ?? "Loading..."} - Lipra</title>
 </svelte:head>
 
 

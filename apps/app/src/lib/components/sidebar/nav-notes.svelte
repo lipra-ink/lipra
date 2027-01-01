@@ -1,8 +1,8 @@
 <script lang="ts">
 import Plus from "@lucide/svelte/icons/plus";
-import { SimpleToolTip } from "@nota/ui/custom/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.ts";
-import * as Sidebar from "@nota/ui/shadcn/sidebar/index.ts";
+import { SimpleToolTip } from "@lipra/ui/custom/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.ts";
+import * as Sidebar from "@lipra/ui/shadcn/sidebar/index.ts";
 import { getNotesContext } from "#lib/data/notes.svelte.ts";
 import { getWorkspaceContext } from "#lib/data/workspace.svelte.ts";
 import { getKeyboardShortcut } from "#lib/utils.ts";

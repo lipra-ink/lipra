@@ -1,6 +1,6 @@
 <script lang="ts">
-import { toast } from "@nota/ui";
-import { Button } from "@nota/ui/shadcn/button/index.ts";
+import { toast } from "@lipra/ui";
+import { Button } from "@lipra/ui/shadcn/button/index.ts";
 import { authClient } from "#lib/auth-client.ts";
 import { goto } from "$app/navigation";
 import { resolve } from "$app/paths";

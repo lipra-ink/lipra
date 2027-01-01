@@ -14,24 +14,24 @@ import Plus from "@lucide/svelte/icons/plus";
 import Shield from "@lucide/svelte/icons/shield";
 import Trash2 from "@lucide/svelte/icons/trash-2";
 import UserIcon from "@lucide/svelte/icons/user";
-import { toast } from "@nota/ui";
-import { BarSpinner, Github, Google } from "@nota/ui/icons/index.ts";
-import * as Avatar from "@nota/ui/shadcn/avatar/index.ts";
-import { Badge } from "@nota/ui/shadcn/badge/index.ts";
-import { Button } from "@nota/ui/shadcn/button/index.ts";
-import * as Card from "@nota/ui/shadcn/card/index.ts";
-import { Checkbox } from "@nota/ui/shadcn/checkbox/index.ts";
-import * as Dialog from "@nota/ui/shadcn/dialog/index.ts";
-import { Input } from "@nota/ui/shadcn/input/index.ts";
-import { Label } from "@nota/ui/shadcn/label/index.ts";
-import { Skeleton } from "@nota/ui/shadcn/skeleton/index.ts";
-import * as Table from "@nota/ui/shadcn/table/index.ts";
+import { toast } from "@lipra/ui";
+import { BarSpinner, Github, Google } from "@lipra/ui/icons/index.ts";
+import * as Avatar from "@lipra/ui/shadcn/avatar/index.ts";
+import { Badge } from "@lipra/ui/shadcn/badge/index.ts";
+import { Button } from "@lipra/ui/shadcn/button/index.ts";
+import * as Card from "@lipra/ui/shadcn/card/index.ts";
+import { Checkbox } from "@lipra/ui/shadcn/checkbox/index.ts";
+import * as Dialog from "@lipra/ui/shadcn/dialog/index.ts";
+import { Input } from "@lipra/ui/shadcn/input/index.ts";
+import { Label } from "@lipra/ui/shadcn/label/index.ts";
+import { Skeleton } from "@lipra/ui/shadcn/skeleton/index.ts";
+import * as Table from "@lipra/ui/shadcn/table/index.ts";
 import { createQuery } from "@tanstack/svelte-query";
 import type { Session } from "better-auth";
 import Particles from "#components/custom/landing/particles.svelte";
 import { authClient } from "#lib/auth-client.ts";
 import { client, orpc } from "#lib/orpc.ts";
-import { PUBLIC_NOTA_APP_URL } from "$app/env/public";
+import { PUBLIC_LIPRA_APP_URL } from "$app/env/public";
 import { goto } from "$app/navigation";
 import { resolve } from "$app/paths";
 
@@ -417,7 +417,7 @@ const user = $derived($sessionQuery.data?.user);
 function getBrowserIcon(userAgent?: string | null) {
 	if (!userAgent) return null;
 	const ua = userAgent.toLowerCase();
-	if (ua.includes("tauri") || ua.includes("nota")) return "/favicon.svg";
+	if (ua.includes("tauri") || ua.includes("lipra")) return "/favicon.svg";
 	if (ua.includes("edg")) return "https://svgl.app/library/edge.svg";
 	if (ua.includes("brave") || ua.includes("zen"))
 		return "https://svgl.app/library/brave.svg";
@@ -432,7 +432,7 @@ function getBrowserIcon(userAgent?: string | null) {
 function getDeviceName(userAgent?: string | null) {
 	if (!userAgent) return "Unknown Device";
 	const ua = userAgent.toLowerCase();
-	if (ua.includes("tauri") || ua.includes("nota")) return "Nota Desktop";
+	if (ua.includes("tauri") || ua.includes("lipra")) return "Lipra Desktop";
 	if (ua.includes("edg")) return "Edge";
 	if (ua.includes("brave") || ua.includes("zen")) return "Brave / Zen";
 	if (ua.includes("chrome") || ua.includes("crios")) return "Chrome";
@@ -456,7 +456,7 @@ function getDeviceName(userAgent?: string | null) {
         <ArrowLeft class="mr-2 w-4 h-4" />
         Home
       </Button>
-      <Button href={PUBLIC_NOTA_APP_URL}>
+      <Button href={PUBLIC_LIPRA_APP_URL}>
         <LayoutGrid class="mr-2 w-4 h-4" />
         Open App
       </Button>

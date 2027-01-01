@@ -1,7 +1,7 @@
 /// This file holds all the cache utilities for workspace
 
-import { selectWorkspaceSchema } from "@nota/db/data/workspace";
-import type { Workspace } from "@nota/db/types";
+import { selectWorkspaceSchema } from "@lipra/db/data/workspace";
+import type { Workspace } from "@lipra/db/types";
 import { cache } from ".";
 
 const USER_WORKSPACE_CACHE_PREFIX = "user_workspaces";

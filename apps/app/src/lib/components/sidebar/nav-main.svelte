@@ -1,13 +1,13 @@
 <script lang="ts">
-import { SimpleToolTip } from "@nota/ui";
+import { SimpleToolTip } from "@lipra/ui";
 import {
 	MovingHome,
 	MovingSearch,
 	MovingStorage,
 	MovingVersion,
-} from "@nota/ui/icons/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import { cn } from "@nota/ui/utils.ts";
+} from "@lipra/ui/icons/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import { cn } from "@lipra/ui/utils.ts";
 import { openSearch } from "#lib/components/dialogs/index.js";
 import { getKeyboardShortcut } from "#lib/utils.ts";
 import { goto } from "$app/navigation";

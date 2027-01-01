@@ -1,5 +1,5 @@
-import type { NoteMeta as CloudNoteMeta } from "@nota/db/data/notes";
-import type { CloudNote, CloudWorkspace } from "@nota/db/types";
+import type { NoteMeta as CloudNoteMeta } from "@lipra/db/data/notes";
+import type { CloudNote, CloudWorkspace } from "@lipra/db/types";
 import type {
 	CreateLocalWorkspace,
 	InsertLocalNote,
@@ -7,7 +7,7 @@ import type {
 	LocalNoteMeta,
 	LocalWorkspace,
 	UpdateLocalNote,
-} from "@nota/db-local/types";
+} from "@lipra/db-local/types";
 import type { MoveUpdate } from "./move-notes";
 
 export type Workspace = LocalWorkspace | CloudWorkspace;

@@ -11,9 +11,9 @@ export const openNoteDuplicate = (target: NoteMeta) => {
 </script>
 
 <script lang="ts">
-import { toast } from "@nota/ui";
-import { BarSpinner } from "@nota/ui/icons/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.ts";
+import { toast } from "@lipra/ui";
+import { BarSpinner } from "@lipra/ui/icons/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.ts";
 import {
 	Dialog,
 	DialogContent,
@@ -22,8 +22,8 @@ import {
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
-} from "@nota/ui/shadcn/dialog/index.ts";
-import { Input } from "@nota/ui/shadcn/input/index.js";
+} from "@lipra/ui/shadcn/dialog/index.ts";
+import { Input } from "@lipra/ui/shadcn/input/index.js";
 import { getNotesContext } from "#lib/data/notes.svelte.ts";
 
 const notesCtx = getNotesContext();

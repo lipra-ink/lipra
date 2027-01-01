@@ -1,7 +1,7 @@
 <script lang="ts">
 import ChevronRight from "@lucide/svelte/icons/chevron-right";
-import * as Collapsible from "@nota/ui/shadcn/collapsible/index.ts";
-import * as Sidebar from "@nota/ui/shadcn/sidebar/index.ts";
+import * as Collapsible from "@lipra/ui/shadcn/collapsible/index.ts";
+import * as Sidebar from "@lipra/ui/shadcn/sidebar/index.ts";
 import { getNotesContext } from "#lib/data/notes.svelte.ts";
 import NoteTile from "./note-tile.svelte";
 

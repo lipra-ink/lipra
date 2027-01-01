@@ -1,8 +1,8 @@
-import { createContext } from "@nota/api/context";
-import { appRouter } from "@nota/api/routers/index";
-import { auth } from "@nota/auth";
-import { env } from "@nota/env/server";
-import { hocuspocus } from "@nota/realtime";
+import { createContext } from "@lipra/api/context";
+import { appRouter } from "@lipra/api/routers/index";
+import { auth } from "@lipra/auth";
+import { env } from "@lipra/env/server";
+import { hocuspocus } from "@lipra/realtime";
 import { OpenAPIHandler } from "@orpc/openapi/fetch";
 import { OpenAPIReferencePlugin } from "@orpc/openapi/plugins";
 import { onError } from "@orpc/server";
@@ -29,7 +29,7 @@ app.use(
 	"/*",
 	cors({
 		origin: (origin) => {
-			if (origin.endsWith(".nota.ink")) return origin;
+			if (origin.endsWith(".lipra.ink")) return origin;
 			if (
 				origin === "tauri://localhost" ||
 				origin === "https://tauri.localhost"

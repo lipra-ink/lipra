@@ -6,13 +6,13 @@ import {
 	invalidateNoteMetaCache,
 	setCachedCollabNotes,
 	setCachedNotesByWorkspace,
-} from "@nota/cache/notes";
+} from "@lipra/cache/notes";
 import {
 	getCachedNoteUserPermission,
 	invalidateNoteUserPermission,
 	setCachedNoteUserPermission,
-} from "@nota/cache/permissions";
-import { isUserPro } from "@nota/cache/user_quota";
+} from "@lipra/cache/permissions";
+import { isUserPro } from "@lipra/cache/user_quota";
 import {
 	createNotes,
 	deleteNotes,
@@ -28,9 +28,9 @@ import {
 	updateContent,
 	updateNoteSchema,
 	updateNotesMeta,
-} from "@nota/db/data/notes";
-import { getNoteUserPermission } from "@nota/db/data/permissions";
-import { isWorkspaceOwner } from "@nota/db/data/workspace";
+} from "@lipra/db/data/notes";
+import { getNoteUserPermission } from "@lipra/db/data/permissions";
+import { isWorkspaceOwner } from "@lipra/db/data/workspace";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 import { protectedProcedure } from "../index";

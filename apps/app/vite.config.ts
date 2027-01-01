@@ -42,5 +42,5 @@ export default defineConfig({
 				: "/src/lib/data/local/notes.stub.svelte.ts",
 		},
 	},
-	server: { port: 8080, allowedHosts: ["local-app.nota.ink"] },
+	server: { port: 8080, allowedHosts: ["local-app.lipra.ink"] },
 });

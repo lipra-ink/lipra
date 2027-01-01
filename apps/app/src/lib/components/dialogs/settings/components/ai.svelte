@@ -18,16 +18,16 @@ import type {
 	CustomModelConfig,
 	FetchedModel,
 	PredefinedProviderName,
-} from "@nota/ai";
-import { getCuratedModelsForProvider, validateAndFetchModels } from "@nota/ai";
-import { toast } from "@nota/ui";
-import { BarSpinner } from "@nota/ui/icons/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import { Checkbox } from "@nota/ui/shadcn/checkbox/index.js";
-import { Input } from "@nota/ui/shadcn/input/index.js";
-import * as Label from "@nota/ui/shadcn/label/index.js";
-import * as Switch from "@nota/ui/shadcn/switch/index.js";
-import { cn } from "@nota/ui/utils";
+} from "@lipra/ai";
+import { getCuratedModelsForProvider, validateAndFetchModels } from "@lipra/ai";
+import { toast } from "@lipra/ui";
+import { BarSpinner } from "@lipra/ui/icons/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import { Checkbox } from "@lipra/ui/shadcn/checkbox/index.js";
+import { Input } from "@lipra/ui/shadcn/input/index.js";
+import * as Label from "@lipra/ui/shadcn/label/index.js";
+import * as Switch from "@lipra/ui/shadcn/switch/index.js";
+import { cn } from "@lipra/ui/utils";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { onMount } from "svelte";
 import { fade, slide } from "svelte/transition";
@@ -35,7 +35,7 @@ import { getAuthSession, getUserQuota } from "#lib/auth-session.svelte.js";
 import { checkAppleIntelligenceAvailability } from "#lib/platform/apple-intelligence.js";
 import { secureStorage } from "#lib/platform/securestorage.js";
 import { ISDESKTOP } from "#lib/utils.js";
-import { PUBLIC_NOTA_URL } from "$app/env/public";
+import { PUBLIC_LIPRA_URL } from "$app/env/public";
 import { getGlobalSettings } from "../constants.svelte";
 
 const useSettings = getGlobalSettings();
@@ -456,11 +456,11 @@ async function handleDeleteCustomModel(id: string, name: string) {
         <Switch.Root id="use-ai" bind:checked={useSettings.useAI} />
       </div>
 
-      <!-- Credits Balance (Nota Server) -->
+      <!-- Credits Balance (Lipra Server) -->
       <div class="flex items-center justify-between p-3.5 transition-colors hover:bg-muted/20">
         <div class="space-y-0.5 min-w-0 pr-4">
           <div class="flex items-center gap-2">
-            <span class="font-medium text-sm text-foreground">Nota AI Credits</span>
+            <span class="font-medium text-sm text-foreground">Lipra AI Credits</span>
             <span class="font-mono text-xs font-semibold text-foreground bg-background px-2 py-0.5 rounded border border-border/50 tabular-nums">
               ${getAICredits()}
             </span>
@@ -473,7 +473,7 @@ async function handleDeleteCustomModel(id: string, name: string) {
           size="sm"
           variant="outline"
           class="gap-1.5 font-medium text-xs h-8 rounded-lg shrink-0"
-          onclick={() => handleOpenUrl(`${PUBLIC_NOTA_URL}#pricing`)}
+          onclick={() => handleOpenUrl(`${PUBLIC_LIPRA_URL}#pricing`)}
         >
           <Plus class="size-3.5" />
           <span>Buy Credits</span>
@@ -490,13 +490,13 @@ async function handleDeleteCustomModel(id: string, name: string) {
       </h3>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <!-- Option 1: Nota Server -->
+        <!-- Option 1: Lipra Server -->
         <button
           type="button"
-          onclick={() => (useSettings.aiMode = "nota")}
+          onclick={() => (useSettings.aiMode = "lipra")}
           class={cn(
             "flex flex-col text-left p-3.5 rounded-xl border transition-all relative cursor-pointer",
-            useSettings.aiMode === "nota"
+            useSettings.aiMode === "lipra"
               ? "border-primary bg-primary/10 shadow-xs ring-1 ring-primary/20"
               : "border-border/50 bg-muted/10 hover:bg-muted/20 text-muted-foreground hover:border-border",
           )}
@@ -504,14 +504,14 @@ async function handleDeleteCustomModel(id: string, name: string) {
           <div class="flex items-center justify-between w-full mb-1">
             <div class="flex items-center gap-1.5 font-semibold text-xs text-foreground">
               <Sparkles class="size-3.5 text-amber-500" />
-              <span>Nota Server</span>
+              <span>Lipra Server</span>
             </div>
             <span class="text-[9px] font-semibold uppercase px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-600 border border-amber-500/20">
               Hosted
             </span>
           </div>
           <span class="text-[11px] text-muted-foreground leading-snug">
-            Zero setup. Uses hosted Nota account credits.
+            Zero setup. Uses hosted Lipra account credits.
           </span>
         </button>
 
@@ -1088,14 +1088,14 @@ async function handleDeleteCustomModel(id: string, name: string) {
           </div>
         </div>
       </div>
-    {:else if useSettings.aiMode === "nota"}
+    {:else if useSettings.aiMode === "lipra"}
       <div
         transition:fade
         class="rounded-xl border border-border/40 p-4 bg-muted/10 text-xs text-muted-foreground flex items-center gap-3"
       >
         <Info class="size-4 text-primary shrink-0" />
         <span class="leading-relaxed">
-          Using <strong>Nota AI Server</strong> for inference. All AI commands will consume your Nota credits balance. You can switch to <strong>Apple Intelligence</strong> or <strong>Custom Keys (BYOK)</strong> above anytime.
+          Using <strong>Lipra AI Server</strong> for inference. All AI commands will consume your Lipra credits balance. You can switch to <strong>Apple Intelligence</strong> or <strong>Custom Keys (BYOK)</strong> above anytime.
         </span>
       </div>
     {/if}
@@ -1107,7 +1107,7 @@ async function handleDeleteCustomModel(id: string, name: string) {
     >
       <Info class="size-4 text-primary shrink-0" />
       <span class="leading-relaxed">
-        Using <strong>Nota AI Server</strong> for hosted inference. To use on-device <strong>Apple Intelligence</strong> or connect your own API keys (BYOK), please use the <strong>Nota Desktop App</strong>.
+        Using <strong>Lipra AI Server</strong> for hosted inference. To use on-device <strong>Apple Intelligence</strong> or connect your own API keys (BYOK), please use the <strong>Lipra Desktop App</strong>.
       </span>
     </div>
   {/if}

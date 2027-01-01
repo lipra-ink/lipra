@@ -1,6 +1,6 @@
 <script lang="ts">
-import { SidebarTrigger, useSidebar } from "@nota/ui/shadcn/sidebar/index.ts";
-import { cn } from "@nota/ui/utils";
+import { SidebarTrigger, useSidebar } from "@lipra/ui/shadcn/sidebar/index.ts";
+import { cn } from "@lipra/ui/utils";
 import type { Snippet } from "svelte";
 import { ISDESKTOP } from "#lib/utils.ts";
 import ToggleSidebar from "./toggle-sidebar.svelte";

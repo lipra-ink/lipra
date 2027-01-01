@@ -4,8 +4,8 @@ import Cloud from "@lucide/svelte/icons/cloud";
 import Mail from "@lucide/svelte/icons/mail";
 import ShieldCheck from "@lucide/svelte/icons/shield-check";
 import User from "@lucide/svelte/icons/user";
-import { ToggleMode } from "@nota/ui";
-import { Button } from "@nota/ui/shadcn/button/index.ts";
+import { ToggleMode } from "@lipra/ui";
+import { Button } from "@lipra/ui/shadcn/button/index.ts";
 import { AppLogo } from "#components/custom/index.ts";
 import { resolve } from "$app/paths";
 
@@ -27,12 +27,12 @@ const sections = [
 </script>
 
 <svelte:head>
-  <title>Privacy Policy | Nota — Local-First Note-Taking App</title>
+  <title>Privacy Policy | Lipra — Local-First Note-Taking App</title>
   <meta
     name="description"
-    content="Learn how Nota protects your data and privacy with local-first notes, zero third-party ad tracking, encrypted cloud sync, and BYOK AI models."
+    content="Learn how Lipra protects your data and privacy with local-first notes, zero third-party ad tracking, encrypted cloud sync, and BYOK AI models."
   />
-  <link rel="canonical" href="https://nota.ink/privacy" />
+  <link rel="canonical" href="https://lipra.ink/privacy" />
   <meta
     name="robots"
     content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
@@ -40,27 +40,27 @@ const sections = [
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://nota.ink/privacy" />
+  <meta property="og:url" content="https://lipra.ink/privacy" />
   <meta
     property="og:title"
-    content="Privacy Policy | Nota — Local-First Note-Taking App"
+    content="Privacy Policy | Lipra — Local-First Note-Taking App"
   />
   <meta
     property="og:description"
-    content="Learn how Nota protects your data and privacy with local-first notes, zero third-party ad tracking, encrypted cloud sync, and BYOK AI models."
+    content="Learn how Lipra protects your data and privacy with local-first notes, zero third-party ad tracking, encrypted cloud sync, and BYOK AI models."
   />
-  <meta property="og:site_name" content="Nota" />
-  <meta property="og:image" content="https://nota.ink/previews/dark.webp" />
+  <meta property="og:site_name" content="Lipra" />
+  <meta property="og:image" content="https://lipra.ink/previews/dark.webp" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://nota.ink/privacy" />
-  <meta name="twitter:title" content="Privacy Policy | Nota" />
+  <meta name="twitter:url" content="https://lipra.ink/privacy" />
+  <meta name="twitter:title" content="Privacy Policy | Lipra" />
   <meta
     name="twitter:description"
-    content="Learn how Nota protects your data and privacy with local-first notes, zero ad tracking, and BYOK AI features."
+    content="Learn how Lipra protects your data and privacy with local-first notes, zero ad tracking, and BYOK AI features."
   />
-  <meta name="twitter:image" content="https://nota.ink/previews/dark.webp" />
+  <meta name="twitter:image" content="https://lipra.ink/previews/dark.webp" />
 
   <!-- Google Search Console Verification Meta Placeholder -->
   <!-- Replace content value with your actual Google Search Console verification code -->
@@ -73,15 +73,15 @@ const sections = [
       "@graph": [
         {
           "@type": "WebPage",
-          "@id": "https://nota.ink/privacy",
-          "url": "https://nota.ink/privacy",
-          "name": "Privacy Policy | Nota",
-          "description": "Privacy Policy for Nota note-taking application.",
+          "@id": "https://lipra.ink/privacy",
+          "url": "https://lipra.ink/privacy",
+          "name": "Privacy Policy | Lipra",
+          "description": "Privacy Policy for Lipra note-taking application.",
           "isPartOf": {
             "@type": "WebSite",
-            "@id": "https://nota.ink/#website",
-            "url": "https://nota.ink/",
-            "name": "Nota"
+            "@id": "https://lipra.ink/#website",
+            "url": "https://lipra.ink/",
+            "name": "Lipra"
           }
         },
         {
@@ -91,13 +91,13 @@ const sections = [
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://nota.ink/"
+              "item": "https://lipra.ink/"
             },
             {
               "@type": "ListItem",
               "position": 2,
               "name": "Privacy Policy",
-              "item": "https://nota.ink/privacy"
+              "item": "https://lipra.ink/privacy"
             }
           ]
         }
@@ -139,7 +139,7 @@ const sections = [
       Privacy Policy
     </h1>
     <p class="mt-3 text-base text-muted-foreground sm:text-lg">
-      Your privacy is central to how we build Nota. Last updated: <span
+      Your privacy is central to how we build Lipra. Last updated: <span
         class="font-semibold text-foreground">{lastUpdated}</span
       >.
     </p>
@@ -164,7 +164,7 @@ const sections = [
         </h2>
         <div class="space-y-3 text-sm sm:text-base text-muted-foreground">
           <p>
-            At Nota, we believe note-taking software should respect your
+            At Lipra, we believe note-taking software should respect your
             privacy. Notes represent your thoughts, ideas, calculations, and
             personal projects.
           </p>
@@ -195,7 +195,7 @@ const sections = [
           Information We Collect
         </h2>
         <div class="space-y-4 text-sm sm:text-base text-muted-foreground">
-          <p>We collect information depending on how you choose to use Nota:</p>
+          <p>We collect information depending on how you choose to use Lipra:</p>
 
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="rounded-xl border bg-muted/30 p-4 space-y-2">
@@ -285,7 +285,7 @@ const sections = [
         </h2>
         <div class="space-y-4 text-sm sm:text-base text-muted-foreground">
           <p>
-            Nota offers AI editing capabilities (summarization, text generation,
+            Lipra offers AI editing capabilities (summarization, text generation,
             math solving). When you invoke AI tools:
           </p>
           <div class="rounded-xl border bg-muted/40 p-4 space-y-3">
@@ -327,7 +327,7 @@ const sections = [
           <p>
             Notes stored in <strong class="text-foreground"
               >Local Workspaces</strong
-            > on the Nota Desktop app reside purely on your computer's local file
+            > on the Lipra Desktop app reside purely on your computer's local file
             system.
           </p>
           <p>
@@ -360,7 +360,7 @@ const sections = [
           <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm pl-2">
             <li>
               <strong class="text-foreground">In Transit:</strong> All data exchanged
-              between Nota clients and servers is encrypted using modern TLS (Transport
+              between Lipra clients and servers is encrypted using modern TLS (Transport
               Layer Security).
             </li>
             <li>
@@ -420,7 +420,7 @@ const sections = [
         </h2>
         <div class="space-y-3 text-sm sm:text-base text-muted-foreground">
           <p>
-            Nota uses essential session cookies and local browser storage
+            Lipra uses essential session cookies and local browser storage
             strictly for application functionality (keeping you signed in,
             storing theme preferences like Light/Dark mode, and caching local
             editor state). We do not use third-party tracking cookies or
@@ -485,7 +485,7 @@ const sections = [
         </h2>
         <div class="space-y-3 text-sm sm:text-base text-muted-foreground">
           <p>
-            Nota is not directed to children under 13 years of age. We do not
+            Lipra is not directed to children under 13 years of age. We do not
             knowingly collect personal information from children. If you become
             aware that a child has provided us with personal data, please
             contact us immediately.
@@ -522,9 +522,9 @@ const sections = [
               Privacy Concerns & Data Inquiries
             </div>
             <a
-              href="mailto:contact@nota.ink"
+              href="mailto:contact@lipra.ink"
               class="text-base font-semibold text-primary hover:underline"
-              >contact@nota.ink</a
+              >contact@lipra.ink</a
             >
           </div>
         </div>
@@ -558,15 +558,15 @@ const sections = [
   <footer
     class="mt-16 flex flex-col items-center justify-between gap-4 border-t pt-6 text-xs text-muted-foreground sm:flex-row"
   >
-    <div>© 2026 Nota. All rights reserved.</div>
+    <div>© 2026 Lipra. All rights reserved.</div>
     <div class="flex items-center gap-4">
       <a href={resolve("/(tnc)/terms")} class="hover:text-primary transition-colors"
         >Terms of Service</a
       >
       <span>•</span>
       <a
-        href="mailto:contact@nota.ink"
-        class="hover:text-primary transition-colors">contact@nota.ink</a
+        href="mailto:contact@lipra.ink"
+        class="hover:text-primary transition-colors">contact@lipra.ink</a
       >
     </div>
   </footer>

@@ -1,5 +1,5 @@
-import { getCachedAiLedger, setCachedAiLedger } from "@nota/cache/ai_ledger";
-import { getAILedger } from "@nota/db/data/ai_ledger";
+import { getCachedAiLedger, setCachedAiLedger } from "@lipra/cache/ai_ledger";
+import { getAILedger } from "@lipra/db/data/ai_ledger";
 import { z } from "zod";
 import { protectedProcedure } from "../index";
 

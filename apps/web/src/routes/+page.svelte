@@ -10,18 +10,18 @@ import Menu from "@lucide/svelte/icons/menu";
 import Pencil from "@lucide/svelte/icons/pencil";
 import Sparkles from "@lucide/svelte/icons/sparkles";
 import Zap from "@lucide/svelte/icons/zap";
-import { ToggleMode } from "@nota/ui/custom/index.js";
-import UserAvatar from "@nota/ui/custom/user-avarar.svelte";
-import { BarSpinner } from "@nota/ui/icons/index.js";
+import { ToggleMode } from "@lipra/ui/custom/index.js";
+import UserAvatar from "@lipra/ui/custom/user-avarar.svelte";
+import { BarSpinner } from "@lipra/ui/icons/index.js";
 import {
 	Accordion,
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "@nota/ui/shadcn/accordion/index.js";
-import { Button, buttonVariants } from "@nota/ui/shadcn/button/index.ts";
-import * as Dropdown from "@nota/ui/shadcn/dropdown-menu/index.ts";
-import { cn } from "@nota/ui/utils";
+} from "@lipra/ui/shadcn/accordion/index.js";
+import { Button, buttonVariants } from "@lipra/ui/shadcn/button/index.ts";
+import * as Dropdown from "@lipra/ui/shadcn/dropdown-menu/index.ts";
+import { cn } from "@lipra/ui/utils";
 import { onMount } from "svelte";
 import { fade } from "svelte/transition";
 import ArtifactDownloader from "#components/artefact/artifact-downloader.svelte";
@@ -34,7 +34,7 @@ import Spotlight from "#components/custom/landing/spotlight.svelte";
 import Tiltcard from "#components/custom/tilt-card.svelte";
 import { authClient } from "#lib/auth-client.ts";
 import { handleSignout } from "#lib/utils.ts";
-import { PUBLIC_NOTA_APP_URL } from "$app/env/public";
+import { PUBLIC_LIPRA_APP_URL } from "$app/env/public";
 import { resolve } from "$app/paths";
 import { getArtefacts } from "./data.remote";
 
@@ -107,14 +107,14 @@ const features = [
 const faqItems = [
 	{
 		id: "item-1",
-		question: "What makes Nota different from typical Electron note apps?",
+		question: "What makes Lipra different from typical Electron note apps?",
 		answer:
-			"Nota is built natively with Tauri and Rust, making it blindingly fast, lightweight, and memory-efficient. You enjoy an expressive rich text editing experience without the sluggish performance or system resource bloat of standard desktop applications on macOS, Windows, Linux, and Web.",
+			"Lipra is built natively with Tauri and Rust, making it blindingly fast, lightweight, and memory-efficient. You enjoy an expressive rich text editing experience without the sluggish performance or system resource bloat of standard desktop applications on macOS, Windows, Linux, and Web.",
 		category: "General",
 	},
 	{
 		id: "item-2",
-		question: "Is Nota free for local-first users?",
+		question: "Is Lipra free for local-first users?",
 		answer:
 			"Yes! Our Free tier is tailored for local-first workflows, offering unlimited local notes and workspaces stored directly on your disk. You also receive 1 cloud workspace with up to 5 cloud notes completely free.",
 		category: "Pricing",
@@ -123,14 +123,14 @@ const faqItems = [
 		id: "item-3",
 		question: "How does version history and snapshot restoration work?",
 		answer:
-			"Nota automatically preserves checkpoints of your writing as you edit. Local notes save snapshots directly to your disk, while Pro users on cloud workspaces maintain both cloud and local backups—enabling seamless content restoration across devices even for massive 100,000+ word documents.",
+			"Lipra automatically preserves checkpoints of your writing as you edit. Local notes save snapshots directly to your disk, while Pro users on cloud workspaces maintain both cloud and local backups—enabling seamless content restoration across devices even for massive 100,000+ word documents.",
 		category: "Features",
 	},
 	{
 		id: "item-4",
 		question: "How does the Bring Your Own Key (BYOK) AI model work?",
 		answer:
-			"Instead of paying expensive recurring AI subscription add-ons, Nota lets you connect your personal API keys (OpenAI, Anthropic, Google, etc.) to generate text, rephrase paragraphs, and summarize documents practically at cost. Pro subscribers also enjoy bundled AI credits ready out of the box.",
+			"Instead of paying expensive recurring AI subscription add-ons, Lipra lets you connect your personal API keys (OpenAI, Anthropic, Google, etc.) to generate text, rephrase paragraphs, and summarize documents practically at cost. Pro subscribers also enjoy bundled AI credits ready out of the box.",
 		category: "Features",
 	},
 	{
@@ -144,7 +144,7 @@ const faqItems = [
 		id: "item-6",
 		question: "Can I reliably work totally offline?",
 		answer:
-			"Absolutely! Because Nota relies on a robust local-first SQLite and filesystem architecture via Tauri, your notes remain instantaneous and fully accessible on your desktop regardless of your internet connection.",
+			"Absolutely! Because Lipra relies on a robust local-first SQLite and filesystem architecture via Tauri, your notes remain instantaneous and fully accessible on your desktop regardless of your internet connection.",
 		category: "General",
 	},
 	{
@@ -165,7 +165,7 @@ const faqItems = [
 		id: "item-9",
 		question: "Can I export my notes to avoid lock-in?",
 		answer:
-			"Yes! We believe your writing belongs solely to you. Nota provides seamless export capabilities to PDF, JSON, HTML, and Markdown document formats at any time, guaranteeing zero vendor lock-in.",
+			"Yes! We believe your writing belongs solely to you. Lipra provides seamless export capabilities to PDF, JSON, HTML, and Markdown document formats at any time, guaranteeing zero vendor lock-in.",
 		category: "General",
 	},
 	{
@@ -187,7 +187,7 @@ const filteredFaqs = $derived(
 
 let copied = $state(false);
 function copyBrewCommand() {
-	navigator.clipboard.writeText("brew install --cask Tsuzat/tap/nota");
+	navigator.clipboard.writeText("brew install --cask Tsuzat/tap/lipra");
 	copied = true;
 	setTimeout(() => {
 		copied = false;
@@ -248,23 +248,23 @@ onMount(() => {
 
 <svelte:window bind:scrollY={y} />
 <svelte:head>
-  <title>Nota</title>
+  <title>Lipra</title>
   <meta
     name="description"
-    content="Nota is a fast, lightweight, and feature-rich note-taking app. Experience a rich text editor with markdown shortcuts, AI powers (BYOK), and cross-platform desktop & web support."
+    content="Lipra is a fast, lightweight, and feature-rich note-taking app. Experience a rich text editor with markdown shortcuts, AI powers (BYOK), and cross-platform desktop & web support."
   />
-  <link rel="canonical" href="https://nota.ink" />
+  <link rel="canonical" href="https://lipra.ink" />
 
   <!-- Open Graph overrides -->
-  <meta property="og:title" content="Nota" />
+  <meta property="og:title" content="Lipra" />
   <meta
     property="og:description"
     content="A nimble, high-performance note-taking app with rich text editing, AI powers, and cross-platform support without the Electron bloat."
   />
-  <meta property="og:url" content="https://nota.ink" />
+  <meta property="og:url" content="https://lipra.ink" />
 
   <!-- X/Twitter overrides -->
-  <meta name="twitter:title" content="Nota" />
+  <meta name="twitter:title" content="Lipra" />
   <meta
     name="twitter:description"
     content="A nimble, high-performance note-taking app with rich text editing, AI powers, and cross-platform support without the Electron bloat."
@@ -275,7 +275,7 @@ onMount(() => {
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Nota",
+      "name": "Lipra",
       "operatingSystem": "All",
       "applicationCategory": "ProductivityApplication",
       "offers": {
@@ -283,7 +283,7 @@ onMount(() => {
         "price": "0.00",
         "priceCurrency": "USD"
       },
-      "description": "Nota is a fast, lightweight, and feature-rich note-taking app built with Svelte 5 and Rust. Featuring a powerful rich text editor, AI integration (BYOK), and cross-platform desktop & web support."
+      "description": "Lipra is a fast, lightweight, and feature-rich note-taking app built with Svelte 5 and Rust. Featuring a powerful rich text editor, AI integration (BYOK), and cross-platform desktop & web support."
     }
   </script>
   <!-- Schema.org FAQPage JSON-LD -->
@@ -361,7 +361,7 @@ onMount(() => {
         <Dropdown.Content class="w-fit">
           <Dropdown.Group>
             <Dropdown.Label>{user.name}</Dropdown.Label>
-            <a href={PUBLIC_NOTA_APP_URL} target="_blank">
+            <a href={PUBLIC_LIPRA_APP_URL} target="_blank">
               <Dropdown.Item>Open App</Dropdown.Item>
             </a>
             <a href={resolve("/account")}>
@@ -416,7 +416,7 @@ onMount(() => {
     </a>
     <h1 class="text-balance">Fast, Lightweight & Feature-Rich Note-Taking</h1>
     <p class="text-balance text-muted-foreground">
-      Nota is a powerful, local-first note-taking application. Its core purpose
+      Lipra is a powerful, local-first note-taking application. Its core purpose
       is to provide users with a fast and efficient platform to organize
       personal and professional notes, featuring rich text editing, AI
       integration, and secure, cross-platform synchronization without the bloat.
@@ -425,7 +425,7 @@ onMount(() => {
       <!-- 1. GitHub Repo -->
       <Button
         variant="default"
-        href="https://github.com/Tsuzat/Nota"
+        href="https://github.com/lipra-ink/lipra"
         target="_blank"
         rel="noopener noreferrer"
         class="z-100"
@@ -480,7 +480,7 @@ onMount(() => {
               class="text-[#24292f] dark:text-[#c9d1d9]">install</span
             > <span class="text-[#0550ae] dark:text-[#79c0ff]">--cask</span
             > <span class="text-[#0a3069] dark:text-[#a5d6ff]"
-              >Tsuzat/tap/nota</span
+              >Tsuzat/tap/lipra</span
             ></code
           ></pre>
         {#if copied}
@@ -514,12 +514,12 @@ onMount(() => {
       />
       <img
         src="/preview/light.jpeg"
-        alt="Nota Light Preview"
+        alt="Lipra Light Preview"
         class="block h-full w-full rounded-xl border object-cover dark:hidden"
       />
       <img
         src="/preview/dark.jpeg"
-        alt="Nota Dark Preview"
+        alt="Lipra Dark Preview"
         class="hidden h-full w-full rounded-xl border object-cover dark:block"
       />
     </Tiltcard>
@@ -529,7 +529,7 @@ onMount(() => {
     <div class="flex flex-col items-center gap-4 text-center">
       <h1 class="text-4xl font-bold">Instantly Ready When You Are</h1>
       <p class="text-lg text-balance text-muted-foreground">
-        Powered by Rust (Tauri) on desktop and Svelte on the web, Nota delivers
+        Powered by Rust (Tauri) on desktop and Svelte on the web, Lipra delivers
         the same blazingly fast experience on every platform. No loading
         screens, no Electron overhead—just instant access to your thoughts
         everywhere. See it launch via Raycast below.
@@ -548,7 +548,7 @@ onMount(() => {
         class="from-transparent via-cyan-500 to-transparent"
       />
       <video
-        src="https://storage.nota.ink/internal/demo-launch.mov"
+        src="https://storage.lipra.ink/internal/demo-launch.mov"
         autoplay
         loop
         muted
@@ -562,7 +562,7 @@ onMount(() => {
     <div class="flex flex-col items-center gap-4 text-center">
       <h1 class="text-4xl font-bold">Built for Speed & Flow</h1>
       <p class="text-lg text-balance text-muted-foreground">
-        Explore how Nota streamlines workspace management, note organization,
+        Explore how Lipra streamlines workspace management, note organization,
         and icon customization.
       </p>
     </div>
@@ -583,7 +583,7 @@ onMount(() => {
             class="from-transparent via-amber-500 to-transparent"
           />
           <video
-            src="https://storage.nota.ink/internal/icons.mov"
+            src="https://storage.lipra.ink/internal/icons.mov"
             autoplay
             loop
             muted
@@ -614,7 +614,7 @@ onMount(() => {
             class="from-transparent via-indigo-500 to-transparent"
           />
           <video
-            src="https://storage.nota.ink/internal/note-tile.mov"
+            src="https://storage.lipra.ink/internal/note-tile.mov"
             autoplay
             loop
             muted
@@ -645,7 +645,7 @@ onMount(() => {
             class="from-transparent via-emerald-500 to-transparent"
           />
           <video
-            src="https://storage.nota.ink/internal/workspaces.mov"
+            src="https://storage.lipra.ink/internal/workspaces.mov"
             autoplay
             loop
             muted
@@ -796,7 +796,7 @@ onMount(() => {
         <p class="mt-6 px-4 text-muted-foreground">
           Can't find what you're looking for?
           <a
-            href="mailto:contact@nota.ink"
+            href="mailto:contact@lipra.ink"
             title="Contact Us"
             class="font-medium text-primary hover:underline"
           >
@@ -807,7 +807,7 @@ onMount(() => {
     </div>
   </section>
   <footer class="flex items-center justify-center gap-2 border-t py-4 text-sm">
-    © 2026 Nota. All rights reserved •
+    © 2026 Lipra. All rights reserved •
     <a href="/terms" title="Open Terms of Use" class="text-primary"
       >Terms of Use</a
     >
@@ -818,7 +818,7 @@ onMount(() => {
     •
     <a href="/blog" title="Open Blog & Insights" class="text-primary">Blog</a>
     •
-    <a href="mailto:contact@nota.ink" title="Contact Us" class="text-primary"
+    <a href="mailto:contact@lipra.ink" title="Contact Us" class="text-primary"
       >Contact Us</a
     >
   </footer>

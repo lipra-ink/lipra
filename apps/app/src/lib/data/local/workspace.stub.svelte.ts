@@ -1,4 +1,4 @@
-import type { LocalWorkspace } from "@nota/db-local/types";
+import type { LocalWorkspace } from "@lipra/db-local/types";
 import type { ILocalWorkspaces } from "../types";
 
 export class LocalWorkspaces implements ILocalWorkspaces {

@@ -1,10 +1,10 @@
 import {
 	getCachedNoteUserPermission,
 	setCachedNoteUserPermission,
-} from "@nota/cache/permissions";
-import { isUserPro } from "@nota/cache/user_quota";
-import { getNotesMeta } from "@nota/db/data/notes";
-import { getNoteUserPermission } from "@nota/db/data/permissions";
+} from "@lipra/cache/permissions";
+import { isUserPro } from "@lipra/cache/user_quota";
+import { getNotesMeta } from "@lipra/db/data/notes";
+import { getNoteUserPermission } from "@lipra/db/data/permissions";
 import {
 	createPublish,
 	deletePublish,
@@ -13,7 +13,7 @@ import {
 	incrementPublishViewCount,
 	isSlugTaken,
 	updatePublish,
-} from "@nota/db/data/publish";
+} from "@lipra/db/data/publish";
 import { ORPCError } from "@orpc/server";
 import { nanoid } from "nanoid";
 import { z } from "zod";

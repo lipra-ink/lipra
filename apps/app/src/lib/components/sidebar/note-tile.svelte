@@ -9,18 +9,18 @@ import Pencil from "@lucide/svelte/icons/pencil";
 import Plus from "@lucide/svelte/icons/plus";
 import Star from "@lucide/svelte/icons/star";
 import Trash2 from "@lucide/svelte/icons/trash-2";
-import { toast } from "@nota/ui";
-import { openDeleteConfirmation } from "@nota/ui/custom/dialogs/confirm-delete.svelte";
-import { IconsRenderer } from "@nota/ui/icons/index.ts";
-import * as Collapsible from "@nota/ui/shadcn/collapsible/index.ts";
-import * as DropdownMenu from "@nota/ui/shadcn/dropdown-menu/index.ts";
-import * as Sidebar from "@nota/ui/shadcn/sidebar/index.ts";
-import { cn } from "@nota/ui/utils";
+import { toast } from "@lipra/ui";
+import { openDeleteConfirmation } from "@lipra/ui/custom/dialogs/confirm-delete.svelte";
+import { IconsRenderer } from "@lipra/ui/icons/index.ts";
+import * as Collapsible from "@lipra/ui/shadcn/collapsible/index.ts";
+import * as DropdownMenu from "@lipra/ui/shadcn/dropdown-menu/index.ts";
+import * as Sidebar from "@lipra/ui/shadcn/sidebar/index.ts";
+import { cn } from "@lipra/ui/utils";
 import { invoke } from "@tauri-apps/api/core";
 import { getNotesContext } from "#lib/data/notes.svelte.ts";
 import type { NoteMeta } from "#lib/data/types.ts";
 import { formatDate, ISDESKTOP } from "#lib/utils.ts";
-import { PUBLIC_NOTA_URL } from "$app/env/public";
+import { PUBLIC_LIPRA_URL } from "$app/env/public";
 import { resolve } from "$app/paths";
 import { page } from "$app/state";
 import {
@@ -51,7 +51,7 @@ const href = $derived(
 const isActive = $derived(page.url.pathname.endsWith(href));
 
 const openInBrowser = async () => {
-	const url = `${PUBLIC_NOTA_URL}/n/${note.id}`;
+	const url = `${PUBLIC_LIPRA_URL}/n/${note.id}`;
 	await invoke("plugin:shell|open", { path: url });
 };
 

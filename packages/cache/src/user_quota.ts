@@ -1,5 +1,5 @@
-import { getUserQuota, selectUserQuotaSchema } from "@nota/db/data/user_quota";
-import type { UserQuota } from "@nota/db/types";
+import { getUserQuota, selectUserQuotaSchema } from "@lipra/db/data/user_quota";
+import type { UserQuota } from "@lipra/db/types";
 import { cache } from ".";
 
 const USER_QUOTA_CACHE_PREFIX = "user_quota";

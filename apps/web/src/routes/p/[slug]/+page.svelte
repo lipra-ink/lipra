@@ -9,11 +9,11 @@ import MoonStar from "@lucide/svelte/icons/moon-star";
 import Share2 from "@lucide/svelte/icons/share-2";
 import Sparkles from "@lucide/svelte/icons/sparkles";
 import Sun from "@lucide/svelte/icons/sun";
-import { getHTMLBody, mode, toast, toggleMode } from "@nota/ui";
-import * as Avatar from "@nota/ui/shadcn/avatar/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
+import { getHTMLBody, mode, toast, toggleMode } from "@lipra/ui";
+import * as Avatar from "@lipra/ui/shadcn/avatar/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
 import { onMount } from "svelte";
-import { PUBLIC_NOTA_APP_URL } from "$app/env/public";
+import { PUBLIC_LIPRA_APP_URL } from "$app/env/public";
 
 // Import styles (including KaTeX & blog typography)
 import "./page.css";
@@ -96,7 +96,7 @@ function handleCopyLink() {
 
 function handleShareTwitter() {
 	if (!isBrowser) return;
-	const text = encodeURIComponent(`"${note.title}" on Nota`);
+	const text = encodeURIComponent(`"${note.title}" on Lipra`);
 	const url = encodeURIComponent(window.location.href);
 	window.open(
 		`https://twitter.com/intent/tweet?text=${text}&url=${url}`,
@@ -207,7 +207,7 @@ $effect(() => {
 </script>
 
 <svelte:head>
-  <title>{note.title} — Nota</title>
+  <title>{note.title} — Lipra</title>
   <meta name="description" content={excerpt} />
   <link rel="canonical" href={isBrowser ? window.location.href : ""} />
 
@@ -215,7 +215,7 @@ $effect(() => {
   <meta property="og:type" content="article" />
   <meta property="og:title" content={note.title} />
   <meta property="og:description" content={excerpt} />
-  <meta property="og:site_name" content="Nota" />
+  <meta property="og:site_name" content="Lipra" />
   {#if note.publishedAt}
     <meta
       property="article:published_time"
@@ -289,7 +289,7 @@ $effect(() => {
 
             <div class="flex flex-col">
               <span class="text-sm font-semibold text-foreground leading-tight">
-                {note.author?.name || "Nota Writer"}
+                {note.author?.name || "Lipra Writer"}
               </span>
               <div
                 class="flex items-center gap-2 text-xs text-muted-foreground mt-0.5"
@@ -388,11 +388,11 @@ $effect(() => {
               Written By
             </span>
             <h2 class="text-base font-semibold text-foreground truncate">
-              {note.author?.name || "Nota Writer"}
+              {note.author?.name || "Lipra Writer"}
             </h2>
             <p class="text-xs text-muted-foreground mt-0.5">
               Published with <a href="/" class="text-primary hover:underline"
-                >Nota</a
+                >Lipra</a
               >.
             </p>
           </div>
@@ -408,7 +408,7 @@ $effect(() => {
           </Button>
         </div>
 
-        <!-- Nota CTA Banner -->
+        <!-- Lipra CTA Banner -->
         <div
           class="relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border border-primary/20 text-center space-y-4"
         >
@@ -421,17 +421,17 @@ $effect(() => {
             <h3
               class="font-heading text-xl sm:text-2xl font-bold tracking-tight text-foreground"
             >
-              Write, organize, and publish with Nota
+              Write, organize, and publish with Lipra
             </h3>
             <p class="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Nota is a modern, blazing-fast notes and thinking workspace. Write
+              Lipra is a modern, blazing-fast notes and thinking workspace. Write
               in markdown, organize seamlessly, and publish articles with one
               click.
             </p>
           </div>
           <div class="pt-2 flex justify-center gap-3">
             <Button
-              href={PUBLIC_NOTA_APP_URL || "/signin"}
+              href={PUBLIC_LIPRA_APP_URL || "/signin"}
               target="_blank"
               rel="noopener noreferrer"
               class="font-medium shadow-sm gap-2"

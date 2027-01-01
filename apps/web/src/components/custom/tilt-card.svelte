@@ -1,5 +1,5 @@
 <script lang="ts">
-import { cn } from "@nota/ui/utils";
+import { cn } from "@lipra/ui/utils";
 import type { Snippet } from "svelte";
 import type { HTMLAttributes } from "svelte/elements";
 

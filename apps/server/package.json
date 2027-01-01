@@ -1,5 +1,5 @@
 {
-	"name": "@nota/server",
+	"name": "@lipra/server",
 	"type": "module",
 	"main": "src/index.ts",
 	"scripts": {
@@ -14,13 +14,13 @@
 		"check:ci": "bunx @biomejs/biome check ."
 	},
 	"dependencies": {
-		"@nota/ai": "workspace:*",
-		"@nota/api": "workspace:*",
-		"@nota/auth": "workspace:*",
-		"@nota/cache": "workspace:*",
-		"@nota/db": "workspace:*",
-		"@nota/env": "workspace:*",
-		"@nota/realtime": "workspace:*",
+		"@lipra/ai": "workspace:*",
+		"@lipra/api": "workspace:*",
+		"@lipra/auth": "workspace:*",
+		"@lipra/cache": "workspace:*",
+		"@lipra/db": "workspace:*",
+		"@lipra/env": "workspace:*",
+		"@lipra/realtime": "workspace:*",
 		"@orpc/openapi": "catalog:",
 		"@orpc/server": "catalog:",
 		"@orpc/zod": "catalog:",
@@ -30,7 +30,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@nota/config": "workspace:*",
+		"@lipra/config": "workspace:*",
 		"@types/bun": "catalog:",
 		"tsdown": "^0.22.14",
 		"typescript": "catalog:"

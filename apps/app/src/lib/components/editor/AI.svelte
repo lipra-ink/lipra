@@ -17,8 +17,8 @@ import Sparkles from "@lucide/svelte/icons/sparkles";
 import Square from "@lucide/svelte/icons/square";
 import TextWrap from "@lucide/svelte/icons/text-wrap";
 import Trash2 from "@lucide/svelte/icons/trash-2";
-import type { SelectableModel } from "@nota/ai";
-import { toast } from "@nota/ui";
+import type { SelectableModel } from "@lipra/ai";
+import { toast } from "@lipra/ui";
 import {
 	AIState,
 	CONTINUE_WRITING_PROMPT,
@@ -29,18 +29,18 @@ import {
 	SIMPLIFY_LANGUAGE_PROMPT,
 	SOLVE_PROBLEM_PROMPT,
 	SUMMARIZE_PROMPT,
-} from "@nota/ui/edra/commands/index.js";
+} from "@lipra/ui/edra/commands/index.js";
 import {
 	BubbleMenu,
 	getEditor,
 	removeAIHighlight,
 	useEditorTransaction,
-} from "@nota/ui/edra/tiptap/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import * as Command from "@nota/ui/shadcn/command/index.js";
-import * as Popover from "@nota/ui/shadcn/popover/index.js";
-import * as Tooltip from "@nota/ui/shadcn/tooltip/index.js";
-import { cn } from "@nota/ui/utils";
+} from "@lipra/ui/edra/tiptap/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import * as Command from "@lipra/ui/shadcn/command/index.js";
+import * as Popover from "@lipra/ui/shadcn/popover/index.js";
+import * as Tooltip from "@lipra/ui/shadcn/tooltip/index.js";
+import { cn } from "@lipra/ui/utils";
 import { onMount } from "svelte";
 import { fade, slide } from "svelte/transition";
 import { getGlobalSettings } from "#lib/components/dialogs/index.ts";
@@ -748,7 +748,7 @@ function handleInput(e: Event) {
               {/snippet}
             </Tooltip.Trigger>
             <Tooltip.Content side="top" class="max-w-xs text-xs">
-              Configured in Settings > AI. Supports Apple Intelligence, Nota Server, and BYOK.
+              Configured in Settings > AI. Supports Apple Intelligence, Lipra Server, and BYOK.
             </Tooltip.Content>
           </Tooltip.Root>
         </div>

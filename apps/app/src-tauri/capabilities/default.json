@@ -21,14 +21,14 @@
       "identifier": "http:default",
       "allow": [
         {
-          "url": "https://*.nota.ink"
+          "url": "https://*.lipra.ink"
         }
       ]
     },
         {
       "identifier": "http:default",
       "allow": [
-        { "url": "https://*.nota.ink/*" },
+        { "url": "https://*.lipra.ink/*" },
         {
           "url": "https://*.cloudflarestorage.com/*"
         }
@@ -38,7 +38,7 @@
       "identifier": "opener:allow-open-url",
       "allow": [
         {
-          "url": "https://*.nota.ink*"
+          "url": "https://*.lipra.ink*"
         },
         {
           "url": "https://github.com/**"

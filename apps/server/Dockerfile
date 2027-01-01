@@ -12,7 +12,7 @@ WORKDIR /app
 FROM base AS pruner
 RUN bun add --global turbo@^2
 COPY . .
-RUN turbo prune @nota/server --docker
+RUN turbo prune @lipra/server --docker
 
 # ---------------------------------------------------------
 # Stage 2: Install dependencies (leveraging layer cache)

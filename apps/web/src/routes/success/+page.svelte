@@ -7,9 +7,9 @@ import CreditCard from "@lucide/svelte/icons/credit-card";
 import ExternalLink from "@lucide/svelte/icons/external-link";
 import Mail from "@lucide/svelte/icons/mail";
 import Sparkles from "@lucide/svelte/icons/sparkles";
-import { Button } from "@nota/ui/components/ui/button/index.ts";
-import * as Card from "@nota/ui/components/ui/card/index.ts";
-import { Separator } from "@nota/ui/components/ui/separator/index.ts";
+import { Button } from "@lipra/ui/components/ui/button/index.ts";
+import * as Card from "@lipra/ui/components/ui/card/index.ts";
+import { Separator } from "@lipra/ui/components/ui/separator/index.ts";
 import { onMount } from "svelte";
 import { cubicOut, linear } from "svelte/easing";
 import { draw, fade, slide } from "svelte/transition";
@@ -95,7 +95,7 @@ onMount(async () => {
 </script>
 
 <svelte:head>
-  <title>Payment Success | Nota</title>
+  <title>Payment Success | Lipra</title>
 </svelte:head>
 
 <Particles class="fixed top-0 left-0 -z-10 h-screen w-screen bg-transparent!" />
@@ -198,7 +198,7 @@ onMount(async () => {
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-semibold text-foreground text-sm">
-                  {activeSubscription ? "Pro Plan" : "Nota Pro"}
+                  {activeSubscription ? "Pro Plan" : "Lipra Pro"}
                 </span>
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
                   <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>

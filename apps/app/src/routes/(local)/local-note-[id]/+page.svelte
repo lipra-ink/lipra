@@ -1,15 +1,15 @@
 <script lang="ts">
-import type { LocalNoteMeta } from "@nota/db-local/types";
-import { toast } from "@nota/ui";
+import type { LocalNoteMeta } from "@lipra/db-local/types";
+import { toast } from "@lipra/ui";
 import {
 	type Content,
 	createEditor,
 	Edra,
-} from "@nota/ui/edra/shadcn/index.js";
-import { IconPicker, IconsRenderer } from "@nota/ui/icons/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import { Skeleton } from "@nota/ui/shadcn/skeleton/index.js";
-import { cn } from "@nota/ui/utils";
+} from "@lipra/ui/edra/shadcn/index.js";
+import { IconPicker, IconsRenderer } from "@lipra/ui/icons/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import { Skeleton } from "@lipra/ui/shadcn/skeleton/index.js";
+import { cn } from "@lipra/ui/utils";
 import { onMount } from "svelte";
 import { NoteTopbarActions, Topbar } from "#lib/components/custom/index.ts";
 import AI from "#lib/components/editor/AI.svelte";
@@ -31,7 +31,7 @@ let pendingText: string = "";
 let isLocked = $state(false);
 let isFullWidth = $state(
 	typeof localStorage !== "undefined" &&
-		localStorage.getItem("nota-full-width") === "true",
+		localStorage.getItem("lipra-full-width") === "true",
 );
 
 onMount(() => {
@@ -105,7 +105,7 @@ const { data } = $props();
 </script>
 
 <svelte:head>
-  <title>{note?.name ?? "Loading..."} - Nota</title>
+  <title>{note?.name ?? "Loading..."} - Lipra</title>
 </svelte:head>
 
 <Topbar class="top-0 sticky">

@@ -1,6 +1,6 @@
-import { auth } from "@nota/auth";
-import { isUserPro } from "@nota/cache/user_quota";
-import { env } from "@nota/env/server";
+import { auth } from "@lipra/auth";
+import { isUserPro } from "@lipra/cache/user_quota";
+import { env } from "@lipra/env/server";
 import { Hono } from "hono";
 
 // Gotenberg's default --api-timeout is 30s. Keep this comfortably above it so
@@ -53,7 +53,7 @@ export const createPdfExportRoute = () => {
 		// getFullHTML already renders Mermaid, KaTeX and syntax highlighting
 		// into static markup before the HTML reaches the server, so there is no
 		// client-side work left to wait for. The document never defines
-		// `window.notaReady`, and waitForExpression polls until Gotenberg's
+		// `window.lipraReady`, and waitForExpression polls until Gotenberg's
 		// --api-timeout (30s by default) expires — which surfaced as
 		// "context deadline exceeded" / 503 for every export.
 		//

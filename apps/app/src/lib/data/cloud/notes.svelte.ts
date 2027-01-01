@@ -2,7 +2,7 @@ import type {
 	CreateNoteInput,
 	NoteMeta,
 	UpdateNoteMetaInput,
-} from "@nota/db/data/notes";
+} from "@lipra/db/data/notes";
 import { createMutation, createQuery } from "@tanstack/svelte-query";
 import { isSignedIn } from "#lib/auth-session.svelte.ts";
 import { orpc, queryClient } from "#lib/orpc.ts";

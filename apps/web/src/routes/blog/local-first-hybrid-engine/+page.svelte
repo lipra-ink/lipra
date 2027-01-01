@@ -1,11 +1,11 @@
 <script lang="ts">
 import Check from "@lucide/svelte/icons/check";
 import LinkIcon from "@lucide/svelte/icons/link";
-import { toast } from "@nota/ui";
-import { Badge } from "@nota/ui/shadcn/badge/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import * as Card from "@nota/ui/shadcn/card/index.js";
-import { Separator } from "@nota/ui/shadcn/separator/index.js";
+import { toast } from "@lipra/ui";
+import { Badge } from "@lipra/ui/shadcn/badge/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import * as Card from "@lipra/ui/shadcn/card/index.js";
+import { Separator } from "@lipra/ui/shadcn/separator/index.js";
 import { resolve } from "$app/paths";
 
 let copied = $state(false);
@@ -25,10 +25,10 @@ async function copyArticleLink() {
 </script>
 
 <svelte:head>
-  <title>Local-First Without the Complexity: Inside Nota's Hybrid Engine | Nota Blog</title>
+  <title>Local-First Without the Complexity: Inside Lipra's Hybrid Engine | Lipra Blog</title>
   <meta
     name="description"
-    content="How Nota reconciles device-local SQLite storage with seamless real-time cloud collaboration and private, free on-device Apple Intelligence."
+    content="How Lipra reconciles device-local SQLite storage with seamless real-time cloud collaboration and private, free on-device Apple Intelligence."
   />
 </svelte:head>
 
@@ -42,7 +42,7 @@ async function copyArticleLink() {
   </div>
 
   <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
-    Local-First Without the Complexity: Inside Nota's Hybrid Engine
+    Local-First Without the Complexity: Inside Lipra's Hybrid Engine
   </h1>
 
   <p class="text-lg text-muted-foreground leading-relaxed">
@@ -50,7 +50,7 @@ async function copyArticleLink() {
   </p>
 
   <div class="flex items-center justify-between border-y py-3 text-xs text-muted-foreground">
-    <span>By Tsuzat & The Nota Team</span>
+    <span>By Tsuzat & The Lipra Team</span>
     <Button variant="ghost" size="sm" class="h-7 text-xs gap-1.5" onclick={copyArticleLink}>
       {#if copied}
         <Check class="size-3.5 text-emerald-500" />
@@ -81,11 +81,11 @@ async function copyArticleLink() {
   </h2>
 
   <p>
-    Nota introduces a dual-layer workspace model. By default, notes are stored in a local SQLite database on your device via our Rust desktop core—operating completely offline with zero telemetry.
+    Lipra introduces a dual-layer workspace model. By default, notes are stored in a local SQLite database on your device via our Rust desktop core—operating completely offline with zero telemetry.
   </p>
 
   <p>
-    When a workspace requires team collaboration or cloud access, it can be configured as a <strong>Cloud Workspace</strong>. Nota handles real-time synchronization while maintaining continuous client-side snapshot backups on your local disk.
+    When a workspace requires team collaboration or cloud access, it can be configured as a <strong>Cloud Workspace</strong>. Lipra handles real-time synchronization while maintaining continuous client-side snapshot backups on your local disk.
   </p>
 
   <!-- Architecture Cards -->
@@ -108,11 +108,11 @@ async function copyArticleLink() {
   </h2>
 
   <p>
-    Local-first shouldn't stop at storage. On supported Apple Silicon Macs with Apple Intelligence enabled, Nota's desktop app calls Apple's <strong>Foundation Models</strong> directly. Summaries, rewrites, and other AI actions run on-device for free—no API key, no subscription, and no network connection required. Your note content never has to leave the machine.
+    Local-first shouldn't stop at storage. On supported Apple Silicon Macs with Apple Intelligence enabled, Lipra's desktop app calls Apple's <strong>Foundation Models</strong> directly. Summaries, rewrites, and other AI actions run on-device for free—no API key, no subscription, and no network connection required. Your note content never has to leave the machine.
   </p>
 
   <p>
-    For longer documents, Nota can optionally use Apple's <strong>Private Cloud Compute</strong>, which processes requests on Apple Silicon servers with end-to-end encryption and falls back to the on-device model when unavailable. If you prefer a third-party model, BYOK connections send prompts directly to your chosen provider rather than through Nota.
+    For longer documents, Lipra can optionally use Apple's <strong>Private Cloud Compute</strong>, which processes requests on Apple Silicon servers with end-to-end encryption and falls back to the on-device model when unavailable. If you prefer a third-party model, BYOK connections send prompts directly to your chosen provider rather than through Lipra.
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">

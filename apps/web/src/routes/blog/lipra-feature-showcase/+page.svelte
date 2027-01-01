@@ -1,11 +1,11 @@
 <script lang="ts">
 import Check from "@lucide/svelte/icons/check";
 import LinkIcon from "@lucide/svelte/icons/link";
-import { toast } from "@nota/ui";
-import { Badge } from "@nota/ui/shadcn/badge/index.js";
-import { Button } from "@nota/ui/shadcn/button/index.js";
-import * as Card from "@nota/ui/shadcn/card/index.js";
-import { Separator } from "@nota/ui/shadcn/separator/index.js";
+import { toast } from "@lipra/ui";
+import { Badge } from "@lipra/ui/shadcn/badge/index.js";
+import { Button } from "@lipra/ui/shadcn/button/index.js";
+import * as Card from "@lipra/ui/shadcn/card/index.js";
+import { Separator } from "@lipra/ui/shadcn/separator/index.js";
 import { resolve } from "$app/paths";
 
 let copied = $state(false);
@@ -25,10 +25,10 @@ async function copyArticleLink() {
 </script>
 
 <svelte:head>
-  <title>The Nota Feature Guide: Rich Editor, Mermaid Diagrams, LaTeX & On-Device AI | Nota Blog</title>
+  <title>The Lipra Feature Guide: Rich Editor, Mermaid Diagrams, LaTeX & On-Device AI | Lipra Blog</title>
   <meta
     name="description"
-    content="A walkthrough of Nota's native writing capabilities: slash commands, KaTeX math, vector diagramming, free on-device Apple Intelligence, and zero-tax BYOK AI."
+    content="A walkthrough of Lipra's native writing capabilities: slash commands, KaTeX math, vector diagramming, free on-device Apple Intelligence, and zero-tax BYOK AI."
   />
 </svelte:head>
 
@@ -42,15 +42,15 @@ async function copyArticleLink() {
   </div>
 
   <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
-    The Nota Feature Guide: Rich Editor, Mermaid Diagrams, LaTeX & Sovereign AI
+    The Lipra Feature Guide: Rich Editor, Mermaid Diagrams, LaTeX & Sovereign AI
   </h1>
 
   <p class="text-lg text-muted-foreground leading-relaxed">
-    An overview of Nota's native writing capabilities designed for software architects, researchers, technical writers, and thinkers—including AI that can run entirely on your Mac.
+    An overview of Lipra's native writing capabilities designed for software architects, researchers, technical writers, and thinkers—including AI that can run entirely on your Mac.
   </p>
 
   <div class="flex items-center justify-between border-y py-3 text-xs text-muted-foreground">
-    <span>By Tsuzat & The Nota Team</span>
+    <span>By Tsuzat & The Lipra Team</span>
     <Button variant="ghost" size="sm" class="h-7 text-xs gap-1.5" onclick={copyArticleLink}>
       {#if copied}
         <Check class="size-3.5 text-emerald-500" />
@@ -65,7 +65,7 @@ async function copyArticleLink() {
 
 <article class="prose prose-neutral dark:prose-invert max-w-none space-y-8 text-foreground/90 leading-relaxed">
   <p>
-    Modern note-taking tools often force a compromise: plain-text editors that lack native formatting, or heavy cloud suites that slow down under complex documents. Nota combines an intuitive WYSIWYG writing experience with technical capabilities like inline LaTeX, code execution blocks, and Mermaid diagrams—all running on a local-first Rust engine, with AI that can run entirely on-device.
+    Modern note-taking tools often force a compromise: plain-text editors that lack native formatting, or heavy cloud suites that slow down under complex documents. Lipra combines an intuitive WYSIWYG writing experience with technical capabilities like inline LaTeX, code execution blocks, and Mermaid diagrams—all running on a local-first Rust engine, with AI that can run entirely on-device.
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
@@ -73,7 +73,7 @@ async function copyArticleLink() {
   </h2>
 
   <p>
-    Nota's editor is built on top of a custom-tuned Tiptap foundation. Typing <code>/</code> opens an inline command palette to insert structural elements without breaking your keyboard flow:
+    Lipra's editor is built on top of a custom-tuned Tiptap foundation. Typing <code>/</code> opens an inline command palette to insert structural elements without breaking your keyboard flow:
   </p>
 
   <div class="grid gap-3 sm:grid-cols-2 my-6">
@@ -116,7 +116,7 @@ async function copyArticleLink() {
   </h2>
 
   <p>
-    For scientific and mathematical writing, Nota integrates KaTeX rendering for both inline formulas (e.g. <code>$E = mc^2$</code>) and standalone multi-line proof blocks evaluated in real-time.
+    For scientific and mathematical writing, Lipra integrates KaTeX rendering for both inline formulas (e.g. <code>$E = mc^2$</code>) and standalone multi-line proof blocks evaluated in real-time.
   </p>
 
   <h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 border-b pb-2">
@@ -124,11 +124,11 @@ async function copyArticleLink() {
   </h2>
 
   <p>
-    Nota doesn't treat AI as a recurring add-on. On supported Apple Silicon Macs with Apple Intelligence enabled, the desktop app calls Apple's <strong>Foundation Models</strong> directly. Summaries, rewrites, and brainstorming run on-device for free—no API key, no subscription, and no network connection required. Larger contexts can optionally use Apple's Private Cloud Compute, with automatic fallback to the on-device model.
+    Lipra doesn't treat AI as a recurring add-on. On supported Apple Silicon Macs with Apple Intelligence enabled, the desktop app calls Apple's <strong>Foundation Models</strong> directly. Summaries, rewrites, and brainstorming run on-device for free—no API key, no subscription, and no network connection required. Larger contexts can optionally use Apple's Private Cloud Compute, with automatic fallback to the on-device model.
   </p>
 
   <p>
-    When you need a specific model, Nota also supports <strong>Bring Your Own Key (BYOK)</strong>. Connect your personal API keys for OpenAI, Anthropic Claude, or Google Gemini, and your prompts are routed directly from your local device to the AI provider with zero intermediary logging.
+    When you need a specific model, Lipra also supports <strong>Bring Your Own Key (BYOK)</strong>. Connect your personal API keys for OpenAI, Anthropic Claude, or Google Gemini, and your prompts are routed directly from your local device to the AI provider with zero intermediary logging.
   </p>
 
   <div class="grid gap-4 sm:grid-cols-2 my-6">
@@ -158,7 +158,7 @@ async function copyArticleLink() {
 
 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 rounded-lg border bg-muted/20">
   <div class="space-y-1 text-center sm:text-left">
-    <div class="font-semibold text-foreground">Try Nota's native editor</div>
+    <div class="font-semibold text-foreground">Try Lipra's native editor</div>
     <div class="text-xs text-muted-foreground">Free for personal use across macOS, Windows, Linux, and Web.</div>
   </div>
   <Button href={resolve("/#pricing")}>
